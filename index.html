@@ -67,16 +67,22 @@ h1{font:400 clamp(34px,6.5vw,54px)/1.05 "Suez One",Heebo,serif;margin:0;color:#1
 .tab{min-height:44px;border:0;background:transparent;color:#fff;border-radius:12px;padding:6px 14px;font-weight:800;font-size:17px;cursor:pointer;opacity:.75}
 .tab[aria-selected=true]{background:var(--sun);color:#13242e;opacity:1}
 .icon{flex:none;width:44px;height:44px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer;font-size:19px;display:grid;place-items:center}
+.icon[hidden]{display:none}
 .icon[aria-expanded=true]{background:#fff;color:#13242e;border-color:#fff}
 .searchrow{max-width:1100px;margin:auto;padding:0 max(5vw,16px) 10px}
 #q{width:100%;min-height:44px;border-radius:12px;border:0;padding:8px 14px;font:16px Heebo,sans-serif;background:#fff;color:#13242e}
 @media (max-width:420px){.tab{font-size:15px;padding:6px 10px}}
+.tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;white-space:nowrap}
+.tab .short{display:none}
+@media (max-width:560px){.tab .full{display:none}.tab .short{display:inline}.tab{padding:6px 9px}.icon{width:40px;height:40px}.bar-in{gap:6px}}
 </style>
 <nav class="bar" aria-label="ניווט">
   <div class="bar-in">
     <div class="tabs" role="tablist">
-      <button class="tab" role="tab" id="t-happening" aria-controls="main" aria-selected="true">🔥 מה קורה בעיר</button>
+      <button class="tab" role="tab" id="t-happening" aria-controls="main" aria-selected="true">🔥 <span class="full">מה קורה בעיר</span><span class="short">בעיר</span></button>
       <button class="tab" role="tab" id="t-best" aria-controls="main" aria-selected="false">⭐ הכי טובים</button>
+      <button class="tab" role="tab" id="t-date" aria-controls="main" aria-selected="false">💘 <span class="full">קבע דייט</span><span class="short">דייט</span></button>
     </div>
     <button class="icon" id="dice" type="button" aria-label="תפתיע אותי" title="תפתיע אותי">🎲</button>
     <button class="icon" id="sbtn" type="button" aria-label="חיפוש" aria-expanded="false" aria-controls="srow" title="חיפוש">🔍</button>
@@ -149,6 +155,41 @@ footer{background:var(--deep);color:#e8f6f9;text-align:center;padding:20px 16px;
 .rate small{font-weight:500;font-size:11px;color:var(--mute)}
 .rate .cnt{font-weight:500;color:var(--mute)}
 #attr[hidden]{display:none}
+.links{flex-wrap:wrap}
+.dbtn{display:inline-flex;align-items:center;min-height:32px;border:1.5px solid var(--hot);color:var(--hot);background:transparent;border-radius:999px;padding:0 10px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.dbtn:hover{background:color-mix(in srgb,var(--hot) 12%,transparent)}
+.dintro{margin:0;color:var(--mute)}
+.dsec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px 16px;margin-top:14px}
+.dsec h3{margin:0 0 10px;font-size:19px;font-weight:800;display:flex;gap:8px;align-items:center}
+.dsec h3 b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--hot);color:#fff;font-size:15px;flex:none}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.dsec label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;color:var(--mute)}
+.dsec input,.dsec textarea,.dsec select{min-height:42px;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px;font:500 16px Heebo,sans-serif}
+.dsec input[type=email]{direction:ltr;text-align:right}
+.dsec textarea{min-height:64px;resize:vertical}
+.dsec details{margin-top:12px}
+.dsec summary{cursor:pointer;font-weight:700;min-height:32px}
+.go{min-height:46px;border:0;border-radius:14px;padding:6px 18px;font-weight:800;font-size:16px;cursor:pointer;background:var(--hot);color:#fff}
+.go:disabled{opacity:.45;cursor:default}
+.go.alt{background:var(--sun);color:#13242e}
+.go.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.slots button{min-height:44px;border:1.5px solid var(--sea);background:transparent;color:var(--ink);border-radius:12px;padding:4px 14px;font-weight:700;cursor:pointer}
+.slots button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.res{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.res button{text-align:start;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 12px;cursor:pointer;color:var(--ink);font-weight:700;display:flex;gap:8px;align-items:baseline}
+.res button small{font-weight:500;color:var(--mute)}
+.res button[aria-pressed=true]{border-color:var(--hot);box-shadow:inset 0 0 0 1px var(--hot)}
+.chosen{margin-top:4px}
+.chosen .pick{border-color:var(--hot)}
+.note{border-radius:14px;padding:10px 14px;margin-top:12px;font-size:15px;background:var(--soft)}
+.note.warn{background:light-dark(#fff1d6,#4a3a17)}
+.note.bad{background:light-dark(#ffe1e6,#4d1f2a)}
+.note.ok{background:light-dark(#dff6e6,#173d29);font-size:16px}
+.note a{font-weight:800;color:var(--sea)}
+.prev{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.prev li{font-size:15px}
 </style>
 <main id="main" role="tabpanel" aria-live="polite"></main>
 
@@ -286,10 +327,12 @@ function watchRating(box,it,t){
 }
 if(KEY){const a=document.getElementById('attr');if(a)a.hidden=false}
 
-function links(it){
+const mapsUrl=it=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(it.title+' '+(it.where||'')+' תל אביב');
+function links(it,t){
   const w=el('div','links');
   if(safe(it.url)){const a=el('a','src','למקור ←');a.href=it.url;a.target='_blank';a.rel='noopener noreferrer';w.append(a)}
-  if(it.cat!=='films'&&it.title){const g=el('a','gmap','📍 גוגל מפות');g.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(it.title+' '+(it.where||'')+' תל אביב');g.target='_blank';g.rel='noopener';w.append(g)}
+  if(it.cat!=='films'&&it.title){const g=el('a','gmap','📍 גוגל מפות');g.href=mapsUrl(it);g.target='_blank';g.rel='noopener';w.append(g)}
+  if(t==='best'&&DATE_CATS.has(it.cat)&&tab!=='date'){const d=el('button','dbtn','קבע דייט כאן 💘');d.type='button';d.addEventListener('click',()=>goDate(it));w.append(d)}
   return w;
 }
 function card(it,t){
@@ -304,7 +347,7 @@ function card(it,t){
   if(t==='best'&&it.when&&chips.length<2)chips.push('🗓 '+it.when);
   if(chips.length<2&&it.price)chips.push(it.price);
   if(chips.length){const m=el('div','meta');chips.slice(0,2).forEach(s=>m.append(el('span','',s)));c.append(m)}
-  c.append(links(it));
+  c.append(links(it,t));
   watchRating(c,it,t);
   return c;
 }
@@ -319,7 +362,7 @@ function pick(it,t){
   if(it.when)m.append(el('span','','🗓 '+it.when));
   if(it.where)m.append(el('span','','📍 '+it.where));
   if(m.childNodes.length)c.append(m);
-  c.append(links(it));
+  c.append(links(it,t));
   watchRating(c,it,t);
   return c;
 }
@@ -429,17 +472,264 @@ function drawSearch(items,term){
   const g=el('div','list');res.forEach(it=>g.append(card(it,tab)));main.append(g);
 }
 
+// ---- 💘 schedule a date: both calendars' free/busy → pick an evening → send a Google Calendar invite ----
+const DATE_CATS=new Set(['rest','bars','cafes','date']);
+const CID=(typeof window.GOOGLE_OAUTH_CLIENT_ID==='string'?window.GOOGLE_OAUTH_CLIENT_ID:'').trim();
+const SCOPES=['https://www.googleapis.com/auth/calendar.events','https://www.googleapis.com/auth/calendar.freebusy'];
+const TZ='Asia/Jerusalem';
+const jget=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const cfg=Object.assign({pname:'עמרי',pemail:'',from:'19:00',to:'23:00',days:14,hours:2.5,foodMe:'',foodP:''},jget('tlv-date-cfg',{}));
+const saveCfg=()=>jset('tlv-date-cfg',cfg);
+const ds={place:null,q:'',slots:null,slot:null,token:null,exp:0,busy:'',err:'',perr:false,done:null};
+const validEmail=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s||'').trim());
+const dateItems=()=>data?itemsOf('best').filter(i=>DATE_CATS.has(i.cat)):[];
+
+// Israel-time helpers (DST-safe)
+const tzFmt=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+function offMs(t){const p={};for(const x of tzFmt.formatToParts(new Date(t)))p[x.type]=x.value;return Date.UTC(+p.year,+p.month-1,+p.day,(+p.hour)%24,+p.minute,+p.second)-t}
+function zoned(ymd,min){const [y,m,d]=ymd.split('-').map(Number);const base=Date.UTC(y,m-1,d)+min*6e4;let t=base-offMs(base);t=base-offMs(t);return t}
+const hm=s=>{const [h,m]=String(s||'0:0').split(':').map(Number);return (h||0)*60+(m||0)};
+const fmtSlot=t=>new Date(t).toLocaleString('he-IL',{weekday:'long',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit',timeZone:TZ});
+const fmtTime=t=>new Date(t).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',timeZone:TZ});
+
+function freeEvenings(busy){
+  const L=Math.round((+cfg.hours||2.5)*60),a=hm(cfg.from);let b=hm(cfg.to);if(b<=a)b+=1440;
+  const soon=Date.now()+60*6e4,out=[],days=Math.min(60,Math.max(1,+cfg.days||14));
+  for(let i=0;i<days&&out.length<6;i++){
+    const ymd=addDays(today,i);
+    for(let s=a;s+L<=b;s+=30){
+      const st=zoned(ymd,s),en=st+L*6e4;
+      if(st<soon)continue;
+      if(busy.some(([x,y])=>x<en&&y>st))continue;
+      out.push({st,en});break;
+    }
+  }
+  return out;
+}
+
+let gisP=null;
+function loadGis(){
+  if(gisP)return gisP;
+  gisP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>res();s.onerror=()=>{gisP=null;rej(new Error('gis'))};document.head.append(s)});
+  return gisP;
+}
+function getToken(){
+  if(ds.token&&Date.now()<ds.exp-60000)return Promise.resolve(ds.token);
+  return loadGis().then(()=>new Promise((res,rej)=>{
+    const oa=google.accounts.oauth2;
+    const tc=oa.initTokenClient({client_id:CID,scope:SCOPES.join(' '),
+      callback:r=>{
+        if(!r||!r.access_token)return rej(new Error((r&&r.error)||'auth'));
+        if(oa.hasGrantedAllScopes&&!oa.hasGrantedAllScopes(r,...SCOPES))return rej(new Error('scopes'));
+        ds.token=r.access_token;ds.exp=Date.now()+(+r.expires_in||3600)*1000;res(ds.token);
+      },
+      error_callback:e=>rej(new Error((e&&e.type)||'popup'))});
+    tc.requestAccessToken({prompt:ds.token?'':'consent'});
+  }));
+}
+async function gcal(path,body){
+  const r=await fetch('https://www.googleapis.com/calendar/v3/'+path,{method:'POST',headers:{'Authorization':'Bearer '+ds.token,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){const e=new Error((j.error&&j.error.message)||('HTTP '+r.status));e.status=r.status;throw e}
+  return j;
+}
+function errMsg(e){
+  const m=String(e&&e.message||'');
+  if(m==='gis')return 'לא הצלחנו לטעון את ההתחברות של Google. בדוק את החיבור לאינטרנט ונסה שוב.';
+  if(/popup|closed|access_denied/.test(m))return 'החלון של Google נסגר לפני שההתחברות הסתיימה. נסה שוב.';
+  if(m==='scopes')return 'צריך לאשר בחלון של Google גם את הגישה ליומן (לסמן את כל התיבות). נסה שוב.';
+  if(e&&e.status===401){ds.token=null;return 'ההתחברות ל-Google פגה. לחץ שוב כדי להתחבר מחדש.'}
+  if(e&&e.status===403)return 'Google דחה את הבקשה. ייתכן ש-Google Calendar API עוד לא מופעל בפרויקט. ('+m+')';
+  return 'משהו השתבש מול Google: '+m;
+}
+
+async function findSlots(){
+  if(!validEmail(cfg.pemail)){ds.err='צריך להזין קודם את המייל של '+(cfg.pname||'בן/בת הזוג')+' בשלב 1.';drawDate();return}
+  ds.busy='find';ds.err='';ds.perr=false;ds.slots=null;ds.slot=null;ds.done=null;drawDate();
+  try{
+    await getToken();
+    const days=Math.min(60,Math.max(1,+cfg.days||14));
+    const j=await gcal('freeBusy',{timeMin:new Date().toISOString(),timeMax:new Date(zoned(addDays(today,days+1),0)).toISOString(),timeZone:TZ,
+      items:[{id:'primary'},{id:cfg.pemail.trim()}]});
+    const cals=j.calendars||{};const pe=cfg.pemail.trim().toLowerCase();
+    const pid=Object.keys(cals).find(k=>k.toLowerCase()===pe);
+    const pc=pid?cals[pid]:null;
+    ds.perr=!pc||!!(pc.errors&&pc.errors.length);
+    const busy=[];
+    for(const id in cals){if(cals[id].errors&&cals[id].errors.length)continue;for(const b of (cals[id].busy||[]))busy.push([Date.parse(b.start),Date.parse(b.end)])}
+    ds.slots=freeEvenings(busy);
+  }catch(e){ds.err=errMsg(e)}
+  ds.busy='';drawDate();
+}
+function descFor(it){
+  const L=[];
+  if(it.why||it.desc)L.push(it.why||it.desc);
+  if(it.where)L.push('📍 '+it.where);
+  if(safe(it.url))L.push('מקור: '+it.url);
+  L.push('גוגל מפות: '+mapsUrl(it));
+  const f=[];
+  if(cfg.foodMe.trim())f.push('אני: '+cfg.foodMe.trim());
+  if(cfg.foodP.trim())f.push((cfg.pname||'בן/בת הזוג')+': '+cfg.foodP.trim());
+  if(f.length)L.push('','🥗 הערות אוכל ואלרגיות',...f);
+  L.push('','נקבע דרך "מה קורה בתל אביב" 💘');
+  return L.join('\n');
+}
+async function sendInvite(){
+  const it=ds.place,s=ds.slot;if(!it||!s)return;
+  ds.busy='send';ds.err='';drawDate();
+  try{
+    await getToken();
+    const j=await gcal('calendars/primary/events?sendUpdates=all',{
+      summary:'💘 דייט: '+it.title,
+      location:[it.where,'תל אביב'].filter(Boolean).join(', '),
+      description:descFor(it),
+      start:{dateTime:new Date(s.st).toISOString(),timeZone:TZ},
+      end:{dateTime:new Date(s.en).toISOString(),timeZone:TZ},
+      attendees:[{email:cfg.pemail.trim()}],
+      reminders:{useDefault:true}});
+    ds.done={link:j.htmlLink,st:s.st,title:it.title};
+  }catch(e){ds.err=errMsg(e)}
+  ds.busy='';drawDate();
+}
+function setPlace(it){ds.place=it;ds.done=null;store.set('tlv-date-place',it?placeKey(it):'')}
+function goDate(it){
+  setPlace(it);tab='date';store.set('tlv-tab','date');
+  if(dlg.open&&typeof dlg.close==='function')dlg.close();
+  q.value='';draw();window.scrollTo({top:0});
+}
+function dateSurprise(){
+  const all=dateItems();const good=all.filter(i=>(i.score||0)>=8);const pool=good.length?good:all;
+  if(!pool.length)return;
+  let it;do{it=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&it===ds.place);
+  setPlace(it);drawDate();
+}
+
+function sec(n,title){const s=el('section','dsec');const h=el('h3');h.append(el('b','',String(n)),document.createTextNode(title));s.append(h);return s}
+function field(label,input){const l=el('label','',label);l.append(input);return l}
+function inp(type,key,attrs,onChange){
+  const i=document.createElement('input');i.type=type;i.value=cfg[key]==null?'':String(cfg[key]);
+  for(const k in attrs||{})i.setAttribute(k,attrs[k]);
+  i.addEventListener('input',()=>{cfg[key]=type==='number'?(+i.value||''):i.value;saveCfg()});
+  if(onChange)i.addEventListener('change',onChange);
+  return i;
+}
+function placeResults(box){
+  box.textContent='';
+  const all=dateItems().sort(byScore);
+  const term=ds.q.trim().toLowerCase();
+  const list=term?all.filter(it=>[it.title,it.desc,it.where,it.sub,it.hood,it.catLabel].join(' ').toLowerCase().includes(term)).slice(0,8)
+                 :all.filter(i=>i.cat==='date').slice(0,5);
+  if(!list.length){box.append(el('div','note','לא מצאנו מקום כזה. נסה מילה אחרת.'));return}
+  if(!term)box.append(el('small','','רעיונות מהקטגוריה "לדייט":'));
+  for(const it of list){
+    const b=el('button');b.type='button';
+    b.append(document.createTextNode((it.emoji||'')+' '+it.title),el('small','',[it.sub,it.where].filter(Boolean).join(' · ')));
+    b.setAttribute('aria-pressed',String(ds.place&&placeKey(ds.place)===placeKey(it)));
+    b.addEventListener('click',()=>{setPlace(it);drawDate()});
+    box.append(b);
+  }
+}
+
+function drawDate(){
+  main.textContent='';
+  const h=el('h2','','💘 קבע דייט');main.append(h);
+  main.append(el('p','dintro','בוחרים מקום, בודקים מתי שניכם פנויים ביומן, ושולחים הזמנה. הדייט סגור כש'+(cfg.pname||'בן/בת הזוג')+' מאשר/ת את ההזמנה.'));
+  if(!CID)main.append(el('div','note warn','החיבור ליומן של Google עוד לא הוגדר באתר (חסר Client ID בקובץ config.js). אפשר כבר לבחור מקום ולמלא פרטים, והכפתורים של היומן יעבדו מיד אחרי ההגדרה.'));
+
+  // 1 · who & when
+  const s1=sec(1,'עם מי ומתי');
+  const g=el('div','fgrid');
+  const reset=()=>{ds.slots=null;ds.slot=null;ds.done=null;drawDate()};
+  g.append(
+    field('שם',inp('text','pname',{maxlength:'30',autocomplete:'off'},()=>drawDate())),
+    field('המייל שלו/ה ב-Google',inp('email','pemail',{placeholder:'name@gmail.com',autocomplete:'email',inputmode:'email'},reset)),
+    field('משעה',inp('time','from',{step:'1800'},reset)),
+    field('עד שעה',inp('time','to',{step:'1800'},reset)),
+    field('כמה ימים קדימה',inp('number','days',{min:'1',max:'60'},reset)));
+  const sel=document.createElement('select');
+  for(const v of [1.5,2,2.5,3,4]){const o=el('option','',(v===1.5?'שעה וחצי':v===2?'שעתיים':v===2.5?'שעתיים וחצי':v===3?'3 שעות':'4 שעות'));o.value=String(v);if(+cfg.hours===v)o.selected=true;sel.append(o)}
+  sel.addEventListener('change',()=>{cfg.hours=+sel.value;saveCfg();reset()});
+  g.append(field('אורך הדייט',sel));
+  s1.append(g);
+  const det=el('details');if(cfg.foodMe||cfg.foodP)det.open=true;
+  det.append(el('summary','','🥗 הערות אוכל ואלרגיות (ייכנסו להזמנה)'));
+  const fg=el('div','fgrid');
+  const ta=(key,ph)=>{const t=document.createElement('textarea');t.value=cfg[key]||'';t.placeholder=ph;t.maxLength=300;t.addEventListener('input',()=>{cfg[key]=t.value;saveCfg()});return t};
+  fg.append(field('אני',ta('foodMe','למשל: צמחוני, בלי כוסברה')),field(cfg.pname||'בן/בת הזוג',ta('foodP','למשל: אלרגיה לאגוזים')));
+  det.append(fg);s1.append(det);
+  main.append(s1);
+
+  // 2 · where
+  const s2=sec(2,'איפה');
+  if(ds.place){const c=el('div','chosen');c.append(pick(ds.place,'best'));s2.append(c)}
+  else s2.append(el('div','note','עוד לא נבחר מקום. חפש למטה, או תן לנו להפתיע.'));
+  const row=el('div','row');
+  const sq=document.createElement('input');sq.type='search';sq.placeholder='חפש מסעדה, בר, בית קפה…';sq.value=ds.q;sq.setAttribute('aria-label','חיפוש מקום לדייט');sq.style.flex='1 1 200px';
+  const sb=el('button','go alt','🎲 תפתיע אותנו');sb.type='button';sb.addEventListener('click',dateSurprise);
+  row.append(sq,sb);s2.append(row);
+  const res=el('div','res');s2.append(res);placeResults(res);
+  sq.addEventListener('input',()=>{ds.q=sq.value;placeResults(res)});
+  main.append(s2);
+
+  // 3 · when are we both free
+  const s3=sec(3,'מתי שניכם פנויים');
+  const fb=el('button','go',ds.busy==='find'?'בודק את היומנים…':(ds.slots?'🔄 בדוק שוב':'📅 התחבר ל-Google ומצא ערב פנוי'));fb.type='button';
+  fb.disabled=!CID||!!ds.busy;fb.addEventListener('click',findSlots);
+  s3.append(fb);
+  if(ds.perr)s3.append(el('div','note warn','לא הצלחנו לראות את היומן של '+(cfg.pname||'בן/בת הזוג')+', אז הערבים למטה נבדקו רק לפי היומן שלך. כדי שזה יעבוד, '+(cfg.pname||'הוא/היא')+' צריך/ה לשתף איתך את היומן ב-Google Calendar (לפחות: "לראות רק פנוי/תפוס"). אחרי זה לחץ "בדוק שוב".'));
+  if(ds.slots){
+    if(!ds.slots.length)s3.append(el('div','note','לא מצאתי ערב פנוי לשניכם בטווח הזה. נסה להאריך את מספר הימים, לשנות שעות או לקצר את הדייט.'));
+    else{
+      const sl=el('div','slots');sl.setAttribute('role','group');sl.setAttribute('aria-label','ערבים פנויים');
+      for(const s of ds.slots){
+        const b=el('button','',fmtSlot(s.st));b.type='button';b.setAttribute('aria-pressed',String(ds.slot===s));
+        b.addEventListener('click',()=>{ds.slot=s;ds.done=null;drawDate()});sl.append(b);
+      }
+      s3.append(sl);
+    }
+  }
+  main.append(s3);
+
+  // 4 · send
+  if(ds.place&&ds.slot){
+    const s4=sec(4,'שליחת ההזמנה');
+    const ul=el('ul','prev');
+    ul.append(el('li','','💘 דייט: '+ds.place.title),
+      el('li','','🗓 '+fmtSlot(ds.slot.st)+' עד '+fmtTime(ds.slot.en)),
+      el('li','','📍 '+[ds.place.where,'תל אביב'].filter(Boolean).join(', ')),
+      el('li','','✉️ הזמנה תישלח ל-'+cfg.pemail.trim()));
+    if(cfg.foodMe.trim()||cfg.foodP.trim())ul.append(el('li','','🥗 כולל הערות אוכל'));
+    s4.append(ul);
+    if(ds.done){
+      const ok=el('div','note ok','✅ ההזמנה נשלחה! הדייט סגור כש'+(cfg.pname||'בן/בת הזוג')+' יאשר/תאשר אותה ביומן. ');
+      if(safe(ds.done.link)){const a=el('a','','פתח ביומן ←');a.href=ds.done.link;a.target='_blank';a.rel='noopener';ok.append(a)}
+      s4.append(ok);
+    }else{
+      const send=el('button','go',ds.busy==='send'?'שולח…':'שלח הזמנה ל'+(cfg.pname||'בן/בת הזוג')+' 💌');send.type='button';
+      send.disabled=!CID||!!ds.busy||!validEmail(cfg.pemail);send.addEventListener('click',sendInvite);
+      const r=el('div','row');r.append(send);s4.append(r);
+    }
+    main.append(s4);
+  }
+  if(ds.err)main.append(el('div','note bad',ds.err));
+}
+
 function draw(){
   main.textContent='';
-  for(const t of ['happening','best'])$('t-'+t).setAttribute('aria-selected',String(t===tab));
+  for(const t of ['happening','best','date'])$('t-'+t).setAttribute('aria-selected',String(t===tab));
   main.setAttribute('aria-labelledby','t-'+tab);
+  const isDate=tab==='date';
+  $('sbtn').hidden=isDate;if(isDate){$('srow').hidden=true;$('sbtn').setAttribute('aria-expanded','false')}
+  const dl=isDate?'תפתיע אותנו במקום לדייט':'תפתיע אותי';$('dice').title=dl;$('dice').setAttribute('aria-label',dl);
+  if(isDate){if(CID)loadGis().catch(()=>{});return drawDate()}
   const items=itemsOf(tab);
   const term=q.value.trim().toLowerCase();
   if(term)return drawSearch(items,term);
   tab==='happening'?drawHappening(items):drawBest(items);
 }
 
-for(const t of ['happening','best'])$('t-'+t).addEventListener('click',()=>{tab=t;store.set('tlv-tab',t);draw()});
+for(const t of ['happening','best','date'])$('t-'+t).addEventListener('click',()=>{tab=t;store.set('tlv-tab',t);if(t==='date')q.value='';draw()});
 $('sbtn').addEventListener('click',()=>{const r=$('srow'),on=r.hidden;r.hidden=!on;$('sbtn').setAttribute('aria-expanded',String(on));if(on)q.focus();else{q.value='';draw()}});
 q.addEventListener('input',draw);
 
@@ -470,6 +760,7 @@ window.addEventListener('pointerup',()=>{
 const dlg=$('dlg');
 function surprise(){
   if(!data)return;
+  if(tab==='date'){if(dlg.open&&typeof dlg.close==='function')dlg.close();return dateSurprise()}
   const items=itemsOf(tab);const good=items.filter(i=>(i.score||0)>=7);const pool=good.length?good:items;
   if(!pool.length)return;
   const it=pool[Math.floor(Math.random()*pool.length)];
@@ -487,7 +778,9 @@ dlg.addEventListener('click',e=>{if(e.target===dlg&&typeof dlg.close==='function
     if(!r.ok)throw new Error(r.status);
     data=await r.json();
     if(!data||!data.happening||!data.best)throw new Error('bad');
-    if(tab!=='best')tab='happening';
+    if(tab!=='best'&&tab!=='date')tab='happening';
+    const pk=store.get('tlv-date-place','');
+    if(pk)ds.place=dateItems().find(i=>placeKey(i)===pk)||null;
     upd.textContent='עודכן לאחרונה: '+fmtUpd(data.happening.updated||data.updated);
     draw();
   }catch(e){
