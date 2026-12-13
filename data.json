@@ -33,7 +33,8 @@
       "score": 9,
       "start": "2026-12-15",
       "end": "2026-12-18",
-      "why": "60 שפים אסייתיים במקום אחד, ארבעה ימים בלבד"
+      "why": "60 שפים אסייתיים במקום אחד, ארבעה ימים בלבד",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/chinatown-tel-aviv-sarona-market-2"
      },
      {
       "title": "פופ-אפ קפה של נינג'ה בעזריאלי",
@@ -57,7 +58,8 @@
       "tag": "מאצ'ה",
       "score": 7,
       "start": "2026-12-18",
-      "end": "2026-12-21"
+      "end": "2026-12-21",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/the-matcha-experience-matmon"
      },
      {
       "title": "Merry F*CKN Christmas",
@@ -70,7 +72,8 @@
       "score": 8,
       "why": "פופ-אפ קוריאני ליומיים בלבד",
       "start": "2026-12-23",
-      "end": "2026-12-24"
+      "end": "2026-12-24",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/merry-fckn-christmas-a-korean-takeover-fckn-sunday"
      },
      {
       "title": "This is how we cook",
@@ -81,7 +84,8 @@
       "url": "https://www.secrettelaviv.com/tickets/this-is-how-we-cook-culinary-performance-show-beit-radical",
       "tag": "מופע אוכל",
       "score": 7,
-      "start": "2026-12-22"
+      "start": "2026-12-22",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/this-is-how-we-cook-culinary-performance-show-beit-radical"
      },
      {
       "title": "ארוחת כריסמס עם אסף גרניט",
@@ -92,7 +96,8 @@
       "url": "https://www.secrettelaviv.com/tickets/christmas-dinner-with-chef-asaf-granit-tba-tel-aviv",
       "tag": "שף",
       "score": 7,
-      "start": "2026-12-24"
+      "start": "2026-12-24",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/christmas-dinner-with-chef-asaf-granit-tba-tel-aviv"
      },
      {
       "title": "ארוחת שישי עם Global Sounds",
@@ -103,7 +108,8 @@
       "url": "https://www.secrettelaviv.com/magazine/blog/toptens/christmas-in-tel-aviv-2026",
       "tag": "ארוחה",
       "score": 6,
-      "start": "2026-12-25"
+      "start": "2026-12-25",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/friday-dinner-global-sounds-sessions-shaffa-bar"
      },
      {
       "title": "Moulin 16 – קונצרט קולינרי",
@@ -115,7 +121,8 @@
       "tag": "סילבסטר",
       "score": 9,
       "start": "2026-12-31",
-      "why": "סילבסטר אחר: אוכל מסתובב במקום ארוחה רגילה"
+      "why": "סילבסטר אחר: אוכל מסתובב במקום ארוחה רגילה",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/moulin-16-herzl-16"
      },
      {
       "title": "שוק הכריסמס בנמל יפו",
@@ -128,7 +135,8 @@
       "score": 8,
       "why": "האירוע הכי חגיגי בעיר השבוע, ובחינם",
       "start": "2026-12-17",
-      "end": "2026-12-21"
+      "end": "2026-12-21",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/christmas-market-jaffa-port"
      },
      {
       "title": "Roots X Soul",
@@ -144,7 +152,8 @@
       "dates": [
        "2026-12-13",
        "2026-12-31"
-      ]
+      ],
+      "eventUrl": "https://www.secrettelaviv.com/tickets/roots-x-soul-studio-gursha"
      },
      {
       "title": "Art to Table",
@@ -156,7 +165,8 @@
       "tag": "אוכל ואמנות",
       "score": 8,
       "start": "2026-12-17",
-      "why": "ארוחה בתוך תערוכה, משהו שלא רואים כל יום"
+      "why": "ארוחה בתוך תערוכה, משהו שלא רואים כל יום",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/art-to-table-wertheimer-gallery"
      },
      {
       "title": "טעימת קפה וסדנת קרמיקה",
@@ -167,7 +177,8 @@
       "url": "https://www.secrettelaviv.com/tickets/categories/food-events",
       "tag": "סדנה",
       "score": 7,
-      "start": "2026-12-15"
+      "start": "2026-12-15",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/coffee-tasting-and-hand-building-loki-coffee"
      },
      {
       "title": "סדנת וויסקי סקוטי בלאוטר",
@@ -178,7 +189,8 @@
       "url": "https://www.secrettelaviv.com/tickets/categories/food-events",
       "tag": "טעימות",
       "score": 6,
-      "start": "2026-12-16"
+      "start": "2026-12-16",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/woodrows-whiskey-workshop-with-omef-lauter"
      },
      {
       "title": "One Night Only במרטיניט",
@@ -200,7 +212,8 @@
       "url": "https://www.secrettelaviv.com/tickets/categories/food-events",
       "tag": "טעימות",
       "score": 6,
-      "start": "2026-12-20"
+      "start": "2026-12-20",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/agave-agave-december-tequila-tasting-evening-lauter"
      },
      {
       "title": "פרוזדור חוגג 11",
@@ -211,7 +224,8 @@
       "url": "https://www.secrettelaviv.com/tickets/categories/food-events",
       "tag": "מסעדה חוגגת",
       "score": 6,
-      "start": "2026-12-20"
+      "start": "2026-12-20",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/prozdor-turns-11-prozdor"
      },
      {
       "title": "ירקות ויין 4.0",
@@ -222,7 +236,8 @@
       "url": "https://www.secrettelaviv.com/tickets/categories/food-events",
       "tag": "ערב שף",
       "score": 7,
-      "start": "2026-12-30"
+      "start": "2026-12-30",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/vegetables-and-wine-4-0-omer-tals-studio"
      }
     ]
    },
@@ -245,7 +260,8 @@
        "2026-12-25"
       ],
       "start": "2026-12-18",
-      "end": "2026-12-25"
+      "end": "2026-12-25",
+      "eventUrl": "https://localvintage.co.il/en/fairs/"
      },
      {
       "title": "שוק הכריסמס של תדר + Printopia",
@@ -257,7 +273,8 @@
       "tag": "וינטג'",
       "score": 8,
       "start": "2026-12-19",
-      "why": "וינטג', תקליטים ויין חם בחצר של בית רומנו"
+      "why": "וינטג', תקליטים ויין חם בחצר של בית רומנו",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/teders-christmas-market-teder-beit-romano"
      },
      {
       "title": "שוק הפשפשים ביפו",
@@ -269,7 +286,8 @@
       "tag": "פשפשים",
       "score": 6,
       "start": "2026-12-13",
-      "end": "2027-01-15"
+      "end": "2027-01-15",
+      "eventUrl": "https://localvintage.co.il/en/fairs/"
      }
     ]
    },
@@ -292,7 +310,8 @@
       "dates": [
        "2026-12-14",
        "2026-12-21"
-      ]
+      ],
+      "eventUrl": "https://www.secrettelaviv.com/tickets/dizengoff-time-tours-performances-and-wandering-dizengoff-street-8"
      },
      {
       "title": "בית מארח: הלופט בפלורנטין",
@@ -303,7 +322,8 @@
       "url": "https://visit-tlv.co.il/סיורים-בתל-אביב/בית-מארח-הבית-בפלורנטין/",
       "tag": "אירוח ביתי",
       "score": 7,
-      "start": "2026-12-17"
+      "start": "2026-12-17",
+      "eventUrl": "https://visit-tlv.co.il/סיורים-בתל-אביב/בית-מארח-הבית-בפלורנטין/"
      },
      {
       "title": "סיור טעימות בשוק הכרמל",
@@ -314,7 +334,8 @@
       "url": "https://visit-tlv.co.il/סיורים-בתל-אביב/רק-היום-בזיל-הזול-סיור-טעימות-בשוק-הכרמל/",
       "tag": "טעימות",
       "score": 6,
-      "start": "2026-12-18"
+      "start": "2026-12-18",
+      "eventUrl": "https://visit-tlv.co.il/סיורים-בתל-אביב/רק-היום-בזיל-הזול-סיור-טעימות-בשוק-הכרמל/"
      },
      {
       "title": "יפו באורות",
@@ -331,7 +352,8 @@
        "2026-12-24",
        "2026-12-25"
       ],
-      "why": "יפו המוארת לחג, עם מדריך"
+      "why": "יפו המוארת לחג, עם מדריך",
+      "eventUrl": "https://visit-tlv.co.il/סיורים-בתל-אביב/יפו-באורות-2/"
      },
      {
       "title": "חג המולד בנווה שאנן",
@@ -342,7 +364,8 @@
       "url": "https://visit-tlv.co.il/סיורים-בתל-אביב/חג-המולד-בנווה-שאנן/",
       "tag": "שכונה",
       "score": 7,
-      "start": "2026-12-24"
+      "start": "2026-12-24",
+      "eventUrl": "https://visit-tlv.co.il/סיורים-בתל-אביב/חג-המולד-בנווה-שאנן/"
      },
      {
       "title": "סיור חיי לילה בשוק הפשפשים",
@@ -354,7 +377,8 @@
       "tag": "חיי לילה",
       "score": 8,
       "start": "2026-12-30",
-      "why": "פאב קרול עם מדריך בפשפשים"
+      "why": "פאב קרול עם מדריך בפשפשים",
+      "eventUrl": "https://visit-tlv.co.il/סיורים-בתל-אביב/סיור-חיי-לילה-פשפשים/"
      },
      {
       "title": "טעימות מסביב לעולם",
@@ -365,7 +389,8 @@
       "url": "https://visit-tlv.co.il/סיורים-בתל-אביב/סיור-טעימות-מסביב-לעולם/",
       "tag": "טעימות",
       "score": 6,
-      "start": "2027-01-01"
+      "start": "2027-01-01",
+      "eventUrl": "https://visit-tlv.co.il/סיורים-בתל-אביב/סיור-טעימות-מסביב-לעולם/"
      },
      {
       "title": "בעקבות ״מציצים״",
@@ -377,7 +402,8 @@
       "tag": "קולנוע",
       "score": 8,
       "start": "2027-01-09",
-      "why": "סיור בעקבות סרט קאלט ישראלי"
+      "why": "סיור בעקבות סרט קאלט ישראלי",
+      "eventUrl": "https://visit-tlv.co.il/סיורים-בתל-אביב/25230-2/"
      },
      {
       "title": "רחוב שינקין אז והיום",
@@ -388,7 +414,8 @@
       "url": "https://visit-tlv.co.il/סיורים-בתל-אביב/סיור-טעימות-ברחוב-שינקין/",
       "tag": "טעימות",
       "score": 6,
-      "start": "2027-01-08"
+      "start": "2027-01-08",
+      "eventUrl": "https://visit-tlv.co.il/סיורים-בתל-אביב/סיור-טעימות-ברחוב-שינקין/"
      }
     ]
    },
@@ -408,7 +435,8 @@
       "score": 8,
       "start": "2026-12-13",
       "end": "2027-01-10",
-      "why": "1+1 על כל השתייה, ארבע וחצי שעות"
+      "why": "1+1 על כל השתייה, ארבע וחצי שעות",
+      "eventUrl": "https://secrettelaviv.app/restaurant/shuli-lutsi"
      },
      {
       "title": "דנים בר: 1+1 ו-20% על האוכל",
@@ -420,7 +448,8 @@
       "tag": "1+1",
       "score": 7,
       "start": "2026-12-13",
-      "end": "2027-01-10"
+      "end": "2027-01-10",
+      "eventUrl": "https://secrettelaviv.app/restaurant/denim-bar"
      },
      {
       "title": "מונרו: 2+1 על שמפניה וצדפות",
@@ -469,7 +498,8 @@
       "tag": "יין",
       "score": 7,
       "start": "2026-12-13",
-      "end": "2027-01-10"
+      "end": "2027-01-10",
+      "eventUrl": "https://secrettelaviv.app/restaurant/dizzy-frishdon"
      },
      {
       "title": "״נסים״ של להקת ענבל ב-25% הנחה",
@@ -481,7 +511,8 @@
       "tag": "כרטיסים",
       "score": 6,
       "start": "2026-12-13",
-      "end": "2026-12-26"
+      "end": "2026-12-26",
+      "eventUrl": "https://secrettelaviv.app/Coupon?id=6b0eca7634c690c286ccb0ff"
      },
      {
       "title": "LUMAGICA בקבוצה",
@@ -493,7 +524,8 @@
       "tag": "קבוצה",
       "score": 5,
       "start": "2026-12-13",
-      "end": "2027-01-31"
+      "end": "2027-01-31",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/lumagica-tel-aviv-amphi-tel-aviv-park-hayarkon"
      },
      {
       "title": "קפה ב-10 ₪ בנמל תל אביב",
@@ -549,7 +581,8 @@
       "score": 7,
       "start": "2026-12-17",
       "end": "2026-12-19",
-      "why": "עשרות מעצבות ישראליות במקום אחד"
+      "why": "עשרות מעצבות ישראליות במקום אחד",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/shavot-mitlabshot-fashion-fair-park-atidim-telaviv"
      },
      {
       "title": "מכירת האמנות השנתית בגלריה חנינא",
@@ -613,7 +646,8 @@
        "2026-12-17",
        "2026-12-19"
       ],
-      "why": "אחת מיצירות המחול הגדולות בישראל"
+      "why": "אחת מיצירות המחול הגדולות בישראל",
+      "eventUrl": "https://secrettelaviv.app/event/anafaza-by-ohad-naharin"
      },
      {
       "title": "הילה רוח – השקת אלבום",
@@ -624,7 +658,8 @@
       "url": "https://live.tickchak.co.il/barby-tlv",
       "tag": "הופעה",
       "score": 6,
-      "start": "2026-12-15"
+      "start": "2026-12-15",
+      "eventUrl": "https://live.tickchak.co.il/shows/event/erLrdmRMj"
      },
      {
       "title": "קונצרט כריסמס לאור נרות",
@@ -635,7 +670,8 @@
       "url": "https://www.ynetnews.com/travel/article/rkrpc008gqx",
       "tag": "קונצרט",
       "score": 6,
-      "start": "2026-12-17"
+      "start": "2026-12-17",
+      "eventUrl": "https://secrettelaviv.app/event/magic-christmas-symphony-orchestral-concert-by-the-light-of-a-thousand-candles"
      },
      {
       "title": "רוקפור עם עמרי סמדר",
@@ -646,7 +682,8 @@
       "url": "https://www.secrettelaviv.com/magazine/blog/toptens/best-events-in-tel-aviv-december-2026",
       "tag": "רוק",
       "score": 7,
-      "start": "2026-12-23"
+      "start": "2026-12-23",
+      "eventUrl": "https://secrettelaviv.app/event/rockfour-with-a-special-guest-omri-smadar"
      },
      {
       "title": "ג'אז בעוגן: אריאל ברט",
@@ -669,7 +706,8 @@
       "url": "https://www.secrettelaviv.com/magazine/blog/toptens/christmas-in-tel-aviv-2026",
       "tag": "הופעה",
       "score": 7,
-      "start": "2026-12-24"
+      "start": "2026-12-24",
+      "eventUrl": "https://secrettelaviv.app/event/girafot-20-years-old"
      },
      {
       "title": "שלמה ארצי – סט אינטימי בבארבי",
@@ -681,7 +719,8 @@
       "tag": "הופעה",
       "score": 9,
       "why": "שלמה ארצי מקרוב, בהופעה קטנה ונדירה",
-      "start": "2026-12-26"
+      "start": "2026-12-26",
+      "eventUrl": "https://secrettelaviv.app/event/shlomo-artzi-8"
      },
      {
       "title": "רונה קינן עם הלהקה החדשה",
@@ -692,7 +731,8 @@
       "url": "https://live.tickchak.co.il/barby-tlv",
       "tag": "הופעה",
       "score": 8,
-      "start": "2026-12-28"
+      "start": "2026-12-28",
+      "eventUrl": "https://live.tickchak.co.il/shows/event/eyjBXwXEL"
      },
      {
       "title": "פסטיבל מונטאג'י בקאמרי",
@@ -705,7 +745,8 @@
       "score": 8,
       "start": "2026-12-30",
       "end": "2026-12-31",
-      "why": "שני לילות של קברט ופרינג' בקאמרי"
+      "why": "שני לילות של קברט ופרינג' בקאמרי",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/montagi-festival-cameri-theatre"
      },
      {
       "title": "ג'אז לאור נרות לשנה החדשה",
@@ -716,7 +757,8 @@
       "url": "https://www.secrettelaviv.com/magazine/blog/toptens/new-years-eve-in-tel-aviv-2026-2027",
       "tag": "ג'אז",
       "score": 7,
-      "start": "2026-12-30"
+      "start": "2026-12-30",
+      "eventUrl": "https://secrettelaviv.app/event/new-year-in-jazz-a-concert-by-the-glow-of-candles"
      },
      {
       "title": "מרינה מקסימיליאן עם להקה",
@@ -727,7 +769,8 @@
       "url": "https://live.tickchak.co.il/dates/january",
       "tag": "הופעה",
       "score": 7,
-      "start": "2027-01-01"
+      "start": "2027-01-01",
+      "eventUrl": "https://live.tickchak.co.il/shows/event/edngWyKMn"
      },
      {
       "title": "מירי מסיקה x קרן פלס",
@@ -738,7 +781,8 @@
       "url": "https://live.tickchak.co.il/dates/january",
       "tag": "הופעה",
       "score": 7,
-      "start": "2027-01-02"
+      "start": "2027-01-02",
+      "eventUrl": "https://live.tickchak.co.il/shows/event/eQLodlAAx"
      },
      {
       "title": "ריטה – 40 שנות מוזיקה",
@@ -749,7 +793,8 @@
       "url": "https://www.secrettelaviv.com/magazine/blog/toptens/christmas-in-tel-aviv-2026",
       "tag": "הופעה",
       "score": 6,
-      "start": "2026-12-26"
+      "start": "2026-12-26",
+      "eventUrl": "https://secrettelaviv.app/event/rita"
      },
      {
       "title": "פסטיבל התיאטרון הקצר ״ביחד״",
@@ -761,7 +806,8 @@
       "tag": "תיאטרון",
       "score": 5,
       "start": "2026-12-24",
-      "end": "2026-12-29"
+      "end": "2026-12-29",
+      "eventUrl": "https://secrettelaviv.app/event/together-short-theater-festival-28"
      },
      {
       "title": "מייקל רפופורט: שיחה וסרט",
@@ -772,7 +818,8 @@
       "url": "https://www.secrettelaviv.com/magazine/blog/toptens/best-events-in-tel-aviv-december-2026",
       "tag": "שיחה וסרט",
       "score": 6,
-      "start": "2026-12-14"
+      "start": "2026-12-14",
+      "eventUrl": "https://secrettelaviv.app/event/michael-rapaport-live-talk-film-premier"
      },
      {
       "title": "Shabbos Night Live",
@@ -783,7 +830,8 @@
       "url": "https://www.secrettelaviv.com/magazine/blog/toptens/best-events-in-tel-aviv-december-2026",
       "tag": "סטנדאפ",
       "score": 6,
-      "start": "2026-12-19"
+      "start": "2026-12-19",
+      "eventUrl": "https://secrettelaviv.app/event/shabbos-night-live-with-ben-ben-baruch"
      },
      {
       "title": "קונצרט חג המולד בארוקי",
@@ -794,7 +842,8 @@
       "url": "https://www.secrettelaviv.com/magazine/blog/toptens/christmas-in-tel-aviv-2026",
       "tag": "קלאסי",
       "score": 6,
-      "start": "2026-12-22"
+      "start": "2026-12-22",
+      "eventUrl": "https://secrettelaviv.app/event/christmas-concert"
      },
      {
       "title": "אברהם לגסה – השקת אלבום",
@@ -805,7 +854,8 @@
       "url": "https://www.secrettelaviv.com/magazine/blog/toptens/christmas-in-tel-aviv-2026",
       "tag": "השקה",
       "score": 7,
-      "start": "2026-12-24"
+      "start": "2026-12-24",
+      "eventUrl": "https://secrettelaviv.app/event/avraham-lagasa-3"
      },
      {
       "title": "טונה בבארבי",
@@ -816,7 +866,8 @@
       "url": "https://www.secrettelaviv.com/magazine/blog/toptens/christmas-in-tel-aviv-2026",
       "tag": "היפ הופ",
       "score": 7,
-      "start": "2026-12-24"
+      "start": "2026-12-24",
+      "eventUrl": "https://secrettelaviv.app/event/tuna-4"
      },
      {
       "title": "פסטיבל ניצוצות",
@@ -829,7 +880,8 @@
       "score": 7,
       "start": "2026-12-24",
       "end": "2026-12-26",
-      "why": "הרבה אינדי ישראלי טוב בכרטיס אחד"
+      "why": "הרבה אינדי ישראלי טוב בכרטיס אחד",
+      "eventUrl": "https://secrettelaviv.app/event/sparks-festival"
      },
      {
       "title": "ג'נדריקה – השקת אלבום",
@@ -840,7 +892,8 @@
       "url": "https://www.secrettelaviv.com/magazine/blog/toptens/christmas-in-tel-aviv-2026",
       "tag": "השקה",
       "score": 6,
-      "start": "2026-12-25"
+      "start": "2026-12-25",
+      "eventUrl": "https://secrettelaviv.app/event/genderika"
      },
      {
       "title": "מרגי בהאנגר 11",
@@ -851,7 +904,8 @@
       "url": "https://www.secrettelaviv.com/magazine/blog/toptens/christmas-in-tel-aviv-2026",
       "tag": "פופ",
       "score": 6,
-      "start": "2026-12-26"
+      "start": "2026-12-26",
+      "eventUrl": "https://secrettelaviv.app/event/mergui-3"
      }
     ]
    },
@@ -1000,7 +1054,8 @@
       "score": 8,
       "why": "יציאה חורפית קסומה, מתאים גם לדייט",
       "start": "2026-12-13",
-      "end": "2027-01-31"
+      "end": "2027-01-31",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/lumagica-tel-aviv-amphi-tel-aviv-park-hayarkon"
      },
      {
       "title": "״את עדיין שם?״ – מרב שחם",
@@ -1025,7 +1080,8 @@
       "tag": "איור",
       "score": 8,
       "start": "2026-12-13",
-      "end": "2027-02-13"
+      "end": "2027-02-13",
+      "eventUrl": "https://tamuseum.org.il/en/exhibition/noma-bar-look-again/"
      },
      {
       "title": "עדות מקומית 2026",
@@ -1037,7 +1093,8 @@
       "tag": "צילום",
       "score": 7,
       "start": "2026-12-13",
-      "end": "2027-02-06"
+      "end": "2027-02-06",
+      "eventUrl": "https://secrettelaviv.app/event/local-testimony-2026"
      },
      {
       "title": "גרניט פורצלן",
@@ -1072,7 +1129,8 @@
       "url": "https://www.secrettelaviv.com/tickets/oceanic-feeling-exhibition-opening-studio-oppenheimer",
       "tag": "פתיחה",
       "score": 6,
-      "start": "2026-12-16"
+      "start": "2026-12-16",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/oceanic-feeling-exhibition-opening-studio-oppenheimer"
      },
      {
       "title": "No Hard Feelings – רועי כהן",
@@ -1083,7 +1141,8 @@
       "url": "https://www.secrettelaviv.com/tickets/no-hard-feelings-exhibition-by-roy-cohen-artport",
       "tag": "פתיחה",
       "score": 6,
-      "start": "2026-12-17"
+      "start": "2026-12-17",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/no-hard-feelings-exhibition-by-roy-cohen-artport"
      },
      {
       "title": "לילה בשוקן 27",
@@ -1094,7 +1153,8 @@
       "url": "https://www.secrettelaviv.com/tickets/night-in-shoken-27-shoken-27",
       "tag": "סטודיואים פתוחים",
       "score": 7,
-      "start": "2026-12-23"
+      "start": "2026-12-23",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/night-in-shoken-27-shoken-27"
      },
      {
       "title": "Bahnof בפארק התחנה",
@@ -1105,7 +1165,8 @@
       "url": "https://www.secrettelaviv.com/tickets/bahnof-exhibition-park-hatachana",
       "tag": "אמנות ויין",
       "score": 7,
-      "start": "2026-12-23"
+      "start": "2026-12-23",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/bahnof-exhibition-park-hatachana"
      },
      {
       "title": "בין הדברים – יונתן גולד",
@@ -1160,7 +1221,8 @@
       "tag": "סילבסטר",
       "score": 9,
       "why": "הליינאפ הכי חזק לסילבסטר השנה",
-      "start": "2026-12-31"
+      "start": "2026-12-31",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/sylvester-2-years-bd-celebration-the-place"
      },
      {
       "title": "Guy Mantzur – All Night Long",
@@ -1172,7 +1234,8 @@
       "tag": "האוס",
       "score": 8,
       "why": "סט של לילה שלם, לא עוד ערב רגיל",
-      "start": "2026-12-24"
+      "start": "2026-12-24",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/guy-mantzur-all-night-long-5-christmas-edition-the-place"
      },
      {
       "title": "סילבסטר בגגרין – 3 במות",
@@ -1205,7 +1268,8 @@
       "url": "https://www.secrettelaviv.com/magazine/blog/toptens/christmas-in-tel-aviv-2026",
       "tag": "אלקטרוני",
       "score": 6,
-      "start": "2026-12-24"
+      "start": "2026-12-24",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/gidiledet-festival-quest"
      },
      {
       "title": "Decision Festival בגגרין",
@@ -1221,7 +1285,8 @@
        "2026-12-24"
       ],
       "start": "2026-12-17",
-      "end": "2026-12-24"
+      "end": "2026-12-24",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/decision-festival-astrix-captain-hook-and-more-gagarin-club-tlv"
      },
      {
       "title": "NYE 2027 בנמל תל אביב",
@@ -1243,7 +1308,8 @@
       "url": "https://hypd.co.il/event/disco-ukraina-2512-2026-12-25-c3jrgj",
       "tag": "כריסמס",
       "score": 7,
-      "start": "2026-12-25"
+      "start": "2026-12-25",
+      "eventUrl": "https://hypd.co.il/event/disco-ukraina-2512-2026-12-25-c3jrgj"
      },
      {
       "title": "סילבסטר עם Drag Brunch",
@@ -1255,7 +1321,8 @@
       "tag": "דראג",
       "score": 8,
       "start": "2026-12-31",
-      "why": "הסילבסטר הכי צבעוני בעיר"
+      "why": "הסילבסטר הכי צבעוני בעיר",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/drag-brunch-new-years-eve-party-gray"
      },
      {
       "title": "SoulTrain's Sylvester",
@@ -1266,7 +1333,8 @@
       "url": "https://www.secrettelaviv.com/magazine/blog/toptens/new-years-eve-in-tel-aviv-2026-2027",
       "tag": "דיסקו",
       "score": 8,
-      "start": "2026-12-31"
+      "start": "2026-12-31",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/soultrains-sylvester-gila-and-nancy"
      },
      {
       "title": "סמבה בהולי בר",
@@ -1288,7 +1356,8 @@
       "url": "https://www.secrettelaviv.com/tickets/categories/parties",
       "tag": "אלקטרוני",
       "score": 7,
-      "start": "2026-12-17"
+      "start": "2026-12-17",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/nomads-hive-2"
      },
      {
       "title": "Vini Vici במונצ'ייל",
@@ -1299,7 +1368,8 @@
       "url": "https://www.secrettelaviv.com/tickets/categories/parties",
       "tag": "טראנס",
       "score": 7,
-      "start": "2026-12-17"
+      "start": "2026-12-17",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/vini-vici-moonchild"
      },
      {
       "title": "Riot! + Alternativa",
@@ -1310,7 +1380,8 @@
       "url": "https://www.secrettelaviv.com/tickets/categories/parties",
       "tag": "רוק",
       "score": 6,
-      "start": "2026-12-17"
+      "start": "2026-12-17",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/riot-alternativa-2-floors-mega-party-brasco"
      },
      {
       "title": "רודה דה סמבה",
@@ -1321,7 +1392,8 @@
       "url": "https://www.secrettelaviv.com/tickets/categories/parties",
       "tag": "צהריים",
       "score": 7,
-      "start": "2026-12-18"
+      "start": "2026-12-18",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/roda-de-samba-colmado-tlv"
      },
      {
       "title": "ענן רקורדס חוגגת 3",
@@ -1332,7 +1404,8 @@
       "url": "https://www.secrettelaviv.com/tickets/categories/parties",
       "tag": "תקליטים",
       "score": 6,
-      "start": "2026-12-18"
+      "start": "2026-12-18",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/3rd-birthday-party-anan-records"
      },
      {
       "title": "מסיבת סוף שנה של שנות ה-90",
@@ -1343,7 +1416,8 @@
       "url": "https://www.secrettelaviv.com/tickets/categories/parties",
       "tag": "ניינטיז",
       "score": 7,
-      "start": "2026-12-22"
+      "start": "2026-12-22",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/90s-end-of-year-party-hameetupistiot-2026-ozen-bar"
      },
      {
       "title": "Borogodo על הגג",
@@ -1354,7 +1428,8 @@
       "url": "https://www.secrettelaviv.com/tickets/categories/parties",
       "tag": "גג",
       "score": 7,
-      "start": "2026-12-25"
+      "start": "2026-12-25",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/borogodo-2-sole-rooftop-bar"
      },
      {
       "title": "מסיבת בוקר במוזיאון העיר",
@@ -1365,7 +1440,8 @@
       "url": "https://www.secrettelaviv.com/tickets/categories/parties",
       "tag": "בוקר",
       "score": 6,
-      "start": "2026-12-26"
+      "start": "2026-12-26",
+      "eventUrl": "https://www.secrettelaviv.com/tickets/morning-party-tel-aviv-yafo-city-museum"
      }
     ]
    }
