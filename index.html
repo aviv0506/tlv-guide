@@ -170,6 +170,7 @@ footer{background:var(--deep);color:#e8f6f9;text-align:center;padding:20px 16px;
 .dsec details{margin-top:12px}
 .dsec summary{cursor:pointer;font-weight:700;min-height:32px}
 .go{min-height:46px;border:0;border-radius:14px;padding:6px 18px;font-weight:800;font-size:16px;cursor:pointer;background:var(--hot);color:#fff}
+.go{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .go:disabled{opacity:.45;cursor:default}
 .go.alt{background:var(--sun);color:#13242e}
 .go.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
@@ -472,18 +473,28 @@ function drawSearch(items,term){
   const g=el('div','list');res.forEach(it=>g.append(card(it,tab)));main.append(g);
 }
 
-// ---- 💘 schedule a date: both calendars' free/busy → pick an evening → send a Google Calendar invite ----
+// ---- 💘 schedule a date (generic, any couple) ----
+// A invites B with a link → B signs in and grants A "free/busy only" on B's calendar → B sends a confirm link back →
+// A's page knows B → A finds evenings when both are free → A sends a Google Calendar invite.
 const DATE_CATS=new Set(['rest','bars','cafes','date']);
 const CID=(typeof window.GOOGLE_OAUTH_CLIENT_ID==='string'?window.GOOGLE_OAUTH_CLIENT_ID:'').trim();
-const SCOPES=['https://www.googleapis.com/auth/calendar.events','https://www.googleapis.com/auth/calendar.freebusy'];
+const SC={id:['openid','email','profile'],fb:['https://www.googleapis.com/auth/calendar.freebusy'],ev:['https://www.googleapis.com/auth/calendar.events'],acl:['https://www.googleapis.com/auth/calendar.acls']};
 const TZ='Asia/Jerusalem';
 const jget=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const cfg=Object.assign({pname:'עמרי',pemail:'',from:'19:00',to:'23:00',days:14,hours:2.5,foodMe:'',foodP:''},jget('tlv-date-cfg',{}));
+const cfg=Object.assign({myname:'',pname:'',pemail:'',pok:false,from:'19:00',to:'23:00',days:14,hours:2.5,foodMe:'',foodP:''},jget('tlv-date-cfg',{}));
 const saveCfg=()=>jset('tlv-date-cfg',cfg);
-const ds={place:null,q:'',slots:null,slot:null,token:null,exp:0,busy:'',err:'',perr:false,done:null};
+const ds={place:null,q:'',slots:null,slot:null,token:null,exp:0,granted:new Set(),me:null,busy:'',err:'',perr:false,done:null,
+  inviteUrl:'',invite:null,accepted:false,revoked:false,flash:''};
 const validEmail=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s||'').trim());
 const dateItems=()=>data?itemsOf('best').filter(i=>DATE_CATS.has(i.cat)):[];
+const pn=()=>cfg.pname||'בן/בת הזוג';
+
+// base64url JSON (UTF-8 safe) for invite/confirm links
+const b64e=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const b64d=s=>{try{s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const bin=atob(s);return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))))}catch(e){return null}};
+const siteUrl=()=>location.origin+location.pathname;
+const cleanName=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,40);
 
 // Israel-time helpers (DST-safe)
 const tzFmt=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
@@ -492,6 +503,7 @@ function zoned(ymd,min){const [y,m,d]=ymd.split('-').map(Number);const base=Date
 const hm=s=>{const [h,m]=String(s||'0:0').split(':').map(Number);return (h||0)*60+(m||0)};
 const fmtSlot=t=>new Date(t).toLocaleString('he-IL',{weekday:'long',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit',timeZone:TZ});
 const fmtTime=t=>new Date(t).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',timeZone:TZ});
+const hoursLabel=v=>({1.5:'שעה וחצי',2:'שעתיים',2.5:'שעתיים וחצי',3:'3 שעות',4:'4 שעות'})[v]||(v+' שעות');
 
 function freeEvenings(busy){
   const L=Math.round((+cfg.hours||2.5)*60),a=hm(cfg.from);let b=hm(cfg.to);if(b<=a)b+=1440;
@@ -508,49 +520,86 @@ function freeEvenings(busy){
   return out;
 }
 
+// Google sign-in: scopes are asked only for the action that needs them (incremental)
 let gisP=null;
 function loadGis(){
   if(gisP)return gisP;
   gisP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>res();s.onerror=()=>{gisP=null;rej(new Error('gis'))};document.head.append(s)});
   return gisP;
 }
-function getToken(){
-  if(ds.token&&Date.now()<ds.exp-60000)return Promise.resolve(ds.token);
+function getToken(need){
+  const want=[...SC.id,...need];
+  if(ds.token&&Date.now()<ds.exp-60000&&want.every(s=>ds.granted.has(s)))return Promise.resolve(ds.token);
   return loadGis().then(()=>new Promise((res,rej)=>{
     const oa=google.accounts.oauth2;
-    const tc=oa.initTokenClient({client_id:CID,scope:SCOPES.join(' '),
+    const tc=oa.initTokenClient({client_id:CID,scope:want.join(' '),include_granted_scopes:true,
+      hint:ds.me&&ds.me.email||undefined,
       callback:r=>{
         if(!r||!r.access_token)return rej(new Error((r&&r.error)||'auth'));
-        if(oa.hasGrantedAllScopes&&!oa.hasGrantedAllScopes(r,...SCOPES))return rej(new Error('scopes'));
-        ds.token=r.access_token;ds.exp=Date.now()+(+r.expires_in||3600)*1000;res(ds.token);
+        if(need.length&&oa.hasGrantedAllScopes&&!oa.hasGrantedAllScopes(r,...need))return rej(new Error('scopes'));
+        ds.token=r.access_token;ds.exp=Date.now()+(+r.expires_in||3600)*1000;
+        want.forEach(s=>ds.granted.add(s));
+        res(ds.token);
       },
       error_callback:e=>rej(new Error((e&&e.type)||'popup'))});
-    tc.requestAccessToken({prompt:ds.token?'':'consent'});
+    tc.requestAccessToken({prompt:''});
   }));
 }
-async function gcal(path,body){
-  const r=await fetch('https://www.googleapis.com/calendar/v3/'+path,{method:'POST',headers:{'Authorization':'Bearer '+ds.token,'Content-Type':'application/json'},body:JSON.stringify(body)});
+async function gfetch(method,url,body){
+  const r=await fetch(url,{method,headers:Object.assign({'Authorization':'Bearer '+ds.token},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined});
+  if(r.status===204)return {};
   const j=await r.json().catch(()=>({}));
-  if(!r.ok){const e=new Error((j.error&&j.error.message)||('HTTP '+r.status));e.status=r.status;throw e}
+  if(!r.ok){const e=new Error((j.error&&(j.error.message||j.error))||('HTTP '+r.status));e.status=r.status;throw e}
   return j;
+}
+const gcal=(method,path,body)=>gfetch(method,'https://www.googleapis.com/calendar/v3/'+path,body);
+async function whoAmI(){
+  if(ds.me)return ds.me;
+  const j=await gfetch('GET','https://www.googleapis.com/oauth2/v3/userinfo');
+  if(!validEmail(j.email))throw new Error('noemail');
+  ds.me={email:String(j.email).toLowerCase(),name:cleanName(j.given_name||j.name||'')};
+  return ds.me;
 }
 function errMsg(e){
   const m=String(e&&e.message||'');
   if(m==='gis')return 'לא הצלחנו לטעון את ההתחברות של Google. בדוק את החיבור לאינטרנט ונסה שוב.';
   if(/popup|closed|access_denied/.test(m))return 'החלון של Google נסגר לפני שההתחברות הסתיימה. נסה שוב.';
-  if(m==='scopes')return 'צריך לאשר בחלון של Google גם את הגישה ליומן (לסמן את כל התיבות). נסה שוב.';
-  if(e&&e.status===401){ds.token=null;return 'ההתחברות ל-Google פגה. לחץ שוב כדי להתחבר מחדש.'}
-  if(e&&e.status===403)return 'Google דחה את הבקשה. ייתכן ש-Google Calendar API עוד לא מופעל בפרויקט. ('+m+')';
+  if(m==='scopes')return 'צריך לאשר בחלון של Google את כל ההרשאות שמופיעות (לסמן את התיבות). נסה שוב.';
+  if(m==='noemail')return 'לא הצלחנו לזהות את חשבון ה-Google שלך. נסה שוב.';
+  if(e&&e.status===401){ds.token=null;ds.granted.clear();return 'ההתחברות ל-Google פגה. לחץ שוב כדי להתחבר מחדש.'}
+  if(e&&e.status===403)return 'Google דחה את הבקשה. ייתכן ש-Google Calendar API עוד לא מופעל בפרויקט, או שהחשבון עוד לא נוסף כמשתמש בדיקה. ('+m+')';
   return 'משהו השתבש מול Google: '+m;
 }
+async function run(tag,fn){ds.busy=tag;ds.err='';drawDate();try{await fn()}catch(e){ds.err=errMsg(e)}ds.busy='';drawDate()}
 
-async function findSlots(){
-  if(!validEmail(cfg.pemail)){ds.err='צריך להזין קודם את המייל של '+(cfg.pname||'בן/בת הזוג')+' בשלב 1.';drawDate();return}
-  ds.busy='find';ds.err='';ds.perr=false;ds.slots=null;ds.slot=null;ds.done=null;drawDate();
-  try{
-    await getToken();
+// --- inviter: create the invite link ---
+const makeInvite=()=>run('invite',async()=>{
+  await getToken([]);const me=await whoAmI();
+  if(!cfg.myname&&me.name){cfg.myname=me.name;saveCfg()}
+  ds.inviteUrl=siteUrl()+'?invite='+b64e({from:me.email,name:cfg.myname||me.name||''})+'#date';
+});
+// --- invitee: grant free/busy access to the inviter ---
+const acceptInvite=()=>run('accept',async()=>{
+  const inv=ds.invite;await getToken(SC.acl);const me=await whoAmI();
+  if(me.email===inv.from.toLowerCase())throw new Error('זה קישור ההזמנה שלך עצמך 🙂 צריך לשלוח אותו לבן/בת הזוג.');
+  await gcal('POST','calendars/primary/acl?sendNotifications=false',{role:'freeBusyReader',scope:{type:'user',value:inv.from}});
+  ds.accepted=true;ds.revoked=false;
+});
+const revokeInvite=()=>run('revoke',async()=>{
+  const inv=ds.invite;await getToken(SC.acl);
+  const j=await gcal('GET','calendars/primary/acl');
+  const rules=(j.items||[]).filter(r=>r.scope&&r.scope.type==='user'&&String(r.scope.value).toLowerCase()===inv.from.toLowerCase()&&r.role==='freeBusyReader');
+  for(const r of rules)await gcal('DELETE','calendars/primary/acl/'+encodeURIComponent(r.id));
+  ds.revoked=true;ds.accepted=false;
+});
+// --- inviter: find evenings when both are free ---
+const findSlots=()=>{
+  if(!validEmail(cfg.pemail)){ds.err='קודם מזמינים את '+pn()+' (שלב 1), או מזינים מייל ידנית.';drawDate();return}
+  ds.perr=false;ds.slots=null;ds.slot=null;ds.done=null;
+  return run('find',async()=>{
+    await getToken(SC.fb);
     const days=Math.min(60,Math.max(1,+cfg.days||14));
-    const j=await gcal('freeBusy',{timeMin:new Date().toISOString(),timeMax:new Date(zoned(addDays(today,days+1),0)).toISOString(),timeZone:TZ,
+    const j=await gcal('POST','freeBusy',{timeMin:new Date().toISOString(),timeMax:new Date(zoned(addDays(today,days+1),0)).toISOString(),timeZone:TZ,
       items:[{id:'primary'},{id:cfg.pemail.trim()}]});
     const cals=j.calendars||{};const pe=cfg.pemail.trim().toLowerCase();
     const pid=Object.keys(cals).find(k=>k.toLowerCase()===pe);
@@ -559,9 +608,8 @@ async function findSlots(){
     const busy=[];
     for(const id in cals){if(cals[id].errors&&cals[id].errors.length)continue;for(const b of (cals[id].busy||[]))busy.push([Date.parse(b.start),Date.parse(b.end)])}
     ds.slots=freeEvenings(busy);
-  }catch(e){ds.err=errMsg(e)}
-  ds.busy='';drawDate();
-}
+  });
+};
 function descFor(it){
   const L=[];
   if(it.why||it.desc)L.push(it.why||it.desc);
@@ -569,29 +617,26 @@ function descFor(it){
   if(safe(it.url))L.push('מקור: '+it.url);
   L.push('גוגל מפות: '+mapsUrl(it));
   const f=[];
-  if(cfg.foodMe.trim())f.push('אני: '+cfg.foodMe.trim());
-  if(cfg.foodP.trim())f.push((cfg.pname||'בן/בת הזוג')+': '+cfg.foodP.trim());
+  if(cfg.foodMe.trim())f.push((cfg.myname||'אני')+': '+cfg.foodMe.trim());
+  if(cfg.foodP.trim())f.push(pn()+': '+cfg.foodP.trim());
   if(f.length)L.push('','🥗 הערות אוכל ואלרגיות',...f);
-  L.push('','נקבע דרך "מה קורה בתל אביב" 💘');
+  L.push('','נקבע דרך "מה קורה בתל אביב" 💘 '+siteUrl());
   return L.join('\n');
 }
-async function sendInvite(){
+const sendInvite=()=>run('send',async()=>{
   const it=ds.place,s=ds.slot;if(!it||!s)return;
-  ds.busy='send';ds.err='';drawDate();
-  try{
-    await getToken();
-    const j=await gcal('calendars/primary/events?sendUpdates=all',{
-      summary:'💘 דייט: '+it.title,
-      location:[it.where,'תל אביב'].filter(Boolean).join(', '),
-      description:descFor(it),
-      start:{dateTime:new Date(s.st).toISOString(),timeZone:TZ},
-      end:{dateTime:new Date(s.en).toISOString(),timeZone:TZ},
-      attendees:[{email:cfg.pemail.trim()}],
-      reminders:{useDefault:true}});
-    ds.done={link:j.htmlLink,st:s.st,title:it.title};
-  }catch(e){ds.err=errMsg(e)}
-  ds.busy='';drawDate();
-}
+  await getToken(SC.ev);
+  const j=await gcal('POST','calendars/primary/events?sendUpdates=all',{
+    summary:'💘 דייט: '+it.title,
+    location:[it.where,'תל אביב'].filter(Boolean).join(', '),
+    description:descFor(it),
+    start:{dateTime:new Date(s.st).toISOString(),timeZone:TZ},
+    end:{dateTime:new Date(s.en).toISOString(),timeZone:TZ},
+    attendees:[{email:cfg.pemail.trim()}],
+    reminders:{useDefault:true}});
+  ds.done={link:j.htmlLink};
+});
+
 function setPlace(it){ds.place=it;ds.done=null;store.set('tlv-date-place',it?placeKey(it):'')}
 function goDate(it){
   setPlace(it);tab='date';store.set('tlv-tab','date');
@@ -605,6 +650,28 @@ function dateSurprise(){
   setPlace(it);drawDate();
 }
 
+// links in the URL: ?invite=… (someone invited you) / ?partner=… (your partner approved)
+function readLinks(){
+  const p=new URLSearchParams(location.search);let hit=false;
+  if(p.has('invite')){
+    const o=b64d(p.get('invite'));
+    if(o&&validEmail(o.from))ds.invite={from:String(o.from).trim(),name:cleanName(o.name)};
+    else ds.flash='bad:קישור ההזמנה לא תקין. בקש/י קישור חדש.';
+    hit=true;
+  }
+  if(p.has('partner')){
+    const o=b64d(p.get('partner'));
+    if(o&&validEmail(o.email)){
+      cfg.pemail=String(o.email).trim();if(o.name)cfg.pname=cleanName(o.name);cfg.pok=true;saveCfg();
+      ds.flash='ok:✅ '+pn()+' אישר/ה! עכשיו אפשר לחפש ערב שבו שניכם פנויים.';
+    }else ds.flash='bad:קישור האישור לא תקין.';
+    hit=true;
+  }
+  if(hit||location.hash==='#date'){tab='date';store.set('tlv-tab','date')}
+  if(hit)try{history.replaceState(null,'',siteUrl()+(ds.invite?location.search:'')+'#date')}catch(e){}
+}
+
+// UI helpers
 function sec(n,title){const s=el('section','dsec');const h=el('h3');h.append(el('b','',String(n)),document.createTextNode(title));s.append(h);return s}
 function field(label,input){const l=el('label','',label);l.append(input);return l}
 function inp(type,key,attrs,onChange){
@@ -613,6 +680,16 @@ function inp(type,key,attrs,onChange){
   i.addEventListener('input',()=>{cfg[key]=type==='number'?(+i.value||''):i.value;saveCfg()});
   if(onChange)i.addEventListener('change',onChange);
   return i;
+}
+function btn(cls,label,fn,disabled){const b=el('button',cls,label);b.type='button';b.disabled=!!disabled;b.addEventListener('click',fn);return b}
+function shareRow(url,text,mailTo,subject){
+  const r=el('div','row share');
+  const wa=el('a','go alt','💬 וואטסאפ');wa.href='https://wa.me/?text='+encodeURIComponent(text+'\n'+url);wa.target='_blank';wa.rel='noopener';
+  const ml=el('a','go ghost','✉️ מייל');ml.href='mailto:'+(validEmail(mailTo)?encodeURIComponent(mailTo.trim()).replace('%40','@'):'')+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text+'\n\n'+url);
+  const cp=btn('go ghost','🔗 העתק קישור',async()=>{try{await navigator.clipboard.writeText(url);cp.textContent='הועתק ✓'}catch(e){prompt('העתק את הקישור:',url)}});
+  r.append(wa,ml,cp);
+  if(navigator.share)r.append(btn('go ghost','📤 שיתוף',()=>navigator.share({title:subject,text,url}).catch(()=>{})));
+  return r;
 }
 function placeResults(box){
   box.textContent='';
@@ -631,33 +708,67 @@ function placeResults(box){
   }
 }
 
+// screen for the invited partner
+function drawInvite(){
+  const inv=ds.invite,who=inv.name||inv.from;
+  main.append(el('h2','','💘 '+who+' מזמין/ה אותך לתכנן דייטים יחד'));
+  const s=el('section','dsec');
+  const ul=el('ul','prev');
+  ul.append(el('li','','👀 '+who+' יראה/תראה רק מתי את/ה פנוי/ה או תפוס/ה. לא את השמות, המקומות או הפרטים של האירועים שלך.'),
+    el('li','','📅 ככה האתר ימצא ערבים ששניכם פנויים, וההזמנה לדייט תגיע אליך ליומן לאישור.'),
+    el('li','','↩️ אפשר לבטל בכל רגע: מכאן, או בהגדרות השיתוף של Google Calendar.'),
+    el('li','','🔒 האתר לא שומר שום מידע מהיומן שלך.'));
+  s.append(ul);
+  if(!CID)s.append(el('div','note warn','החיבור ל-Google עוד לא הוגדר באתר הזה. נסה שוב מאוחר יותר.'));
+  if(ds.accepted){
+    s.append(el('div','note ok','✅ מעולה! '+who+' יכול/ה עכשיו לראות מתי את/ה פנוי/ה.'));
+    s.append(el('p','dintro','עכשיו שלח/י ל'+who+' אישור, כדי שהאתר אצלו/ה יידע שאת/ה בפנים:'));
+    const back=siteUrl()+'?partner='+b64e({email:ds.me.email,name:ds.me.name||''})+'#date';
+    s.append(shareRow(back,'אישרתי 💘 עכשיו אפשר לקבוע לנו דייט:',inv.from,'אישרתי את ההזמנה לדייטים 💘'));
+    s.append(el('div','row'));s.lastChild.append(btn('go ghost','בטל גישה',revokeInvite,!!ds.busy));
+  }else{
+    if(ds.revoked)s.append(el('div','note','הגישה בוטלה. '+who+' כבר לא רואה מתי את/ה פנוי/ה.'));
+    const r=el('div','row');
+    r.append(btn('go',ds.busy==='accept'?'מתחבר…':'התחבר עם Google ואשר 💘',acceptInvite,!CID||!!ds.busy));
+    if(!ds.revoked)r.append(btn('go ghost','בטל גישה קודמת',revokeInvite,!CID||!!ds.busy));
+    s.append(r);
+  }
+  main.append(s);
+  if(ds.err)main.append(el('div','note bad',ds.err));
+  const out=el('div','row');
+  out.append(btn('go ghost','← להמשיך לאתר',()=>{ds.invite=null;ds.err='';try{history.replaceState(null,'',siteUrl()+'#date')}catch(e){}drawDate()}));
+  main.append(out);
+}
+
 function drawDate(){
   main.textContent='';
-  const h=el('h2','','💘 קבע דייט');main.append(h);
-  main.append(el('p','dintro','בוחרים מקום, בודקים מתי שניכם פנויים ביומן, ושולחים הזמנה. הדייט סגור כש'+(cfg.pname||'בן/בת הזוג')+' מאשר/ת את ההזמנה.'));
-  if(!CID)main.append(el('div','note warn','החיבור ליומן של Google עוד לא הוגדר באתר (חסר Client ID בקובץ config.js). אפשר כבר לבחור מקום ולמלא פרטים, והכפתורים של היומן יעבדו מיד אחרי ההגדרה.'));
+  if(ds.invite)return drawInvite();
+  main.append(el('h2','','💘 קבע דייט'));
+  main.append(el('p','dintro','מזמינים את בן/בת הזוג פעם אחת, בוחרים מקום, והאתר מוצא ערב ששניכם פנויים ושולח הזמנה ליומן.'));
+  if(ds.flash){const [k,t]=ds.flash.split(/:(.*)/s);main.append(el('div','note '+(k==='ok'?'ok':'bad'),t))}
+  if(!CID)main.append(el('div','note warn','החיבור ליומן של Google עוד לא הוגדר באתר (חסר Client ID בקובץ config.js). אפשר כבר לבחור מקום, והכפתורים של היומן יעבדו מיד אחרי ההגדרה.'));
 
-  // 1 · who & when
-  const s1=sec(1,'עם מי ומתי');
-  const g=el('div','fgrid');
-  const reset=()=>{ds.slots=null;ds.slot=null;ds.done=null;drawDate()};
-  g.append(
-    field('שם',inp('text','pname',{maxlength:'30',autocomplete:'off'},()=>drawDate())),
-    field('המייל שלו/ה ב-Google',inp('email','pemail',{placeholder:'name@gmail.com',autocomplete:'email',inputmode:'email'},reset)),
-    field('משעה',inp('time','from',{step:'1800'},reset)),
-    field('עד שעה',inp('time','to',{step:'1800'},reset)),
-    field('כמה ימים קדימה',inp('number','days',{min:'1',max:'60'},reset)));
-  const sel=document.createElement('select');
-  for(const v of [1.5,2,2.5,3,4]){const o=el('option','',(v===1.5?'שעה וחצי':v===2?'שעתיים':v===2.5?'שעתיים וחצי':v===3?'3 שעות':'4 שעות'));o.value=String(v);if(+cfg.hours===v)o.selected=true;sel.append(o)}
-  sel.addEventListener('change',()=>{cfg.hours=+sel.value;saveCfg();reset()});
-  g.append(field('אורך הדייט',sel));
-  s1.append(g);
-  const det=el('details');if(cfg.foodMe||cfg.foodP)det.open=true;
-  det.append(el('summary','','🥗 הערות אוכל ואלרגיות (ייכנסו להזמנה)'));
-  const fg=el('div','fgrid');
-  const ta=(key,ph)=>{const t=document.createElement('textarea');t.value=cfg[key]||'';t.placeholder=ph;t.maxLength=300;t.addEventListener('input',()=>{cfg[key]=t.value;saveCfg()});return t};
-  fg.append(field('אני',ta('foodMe','למשל: צמחוני, בלי כוסברה')),field(cfg.pname||'בן/בת הזוג',ta('foodP','למשל: אלרגיה לאגוזים')));
-  det.append(fg);s1.append(det);
+  // 1 · partner
+  const s1=sec(1,'בן/בת הזוג');
+  if(cfg.pok&&validEmail(cfg.pemail)){
+    s1.append(el('div','note ok','✅ מחוברים עם '+pn()+' ('+cfg.pemail+')'));
+    s1.append(el('div','row'));s1.lastChild.append(btn('go ghost','החלף בן/בת זוג',()=>{cfg.pok=false;cfg.pemail='';cfg.pname='';saveCfg();ds.slots=null;ds.slot=null;ds.flash='';drawDate()}));
+  }else{
+    s1.append(el('p','dintro','שולחים קישור. בן/בת הזוג מתחבר/ת ומאשר/ת שתראו רק מתי הוא/היא פנוי/ה, ושולח/ת לך אישור בחזרה. פותחים את האישור כאן, והכול מוכן.'));
+    const g=el('div','fgrid');g.append(field('השם שלך (יופיע בהזמנה)',inp('text','myname',{maxlength:'40',autocomplete:'given-name'},()=>{if(ds.inviteUrl&&ds.me){ds.inviteUrl=siteUrl()+'?invite='+b64e({from:ds.me.email,name:cleanName(cfg.myname)})+'#date';drawDate()}})));s1.append(g);
+    if(ds.inviteUrl){
+      s1.append(el('div','note','הקישור מוכן. שלח/י אותו לבן/בת הזוג:'));
+      s1.append(shareRow(ds.inviteUrl,'💘 בוא/י נתכנן דייטים יחד! תאשר/י כאן שאוכל לראות מתי את/ה פנוי/ה:','','הזמנה לתכנן דייטים יחד 💘'));
+    }else{
+      s1.append(el('div','row'));s1.lastChild.append(btn('go',ds.busy==='invite'?'מתחבר…':'💌 הזמן את בן/בת הזוג',makeInvite,!CID||!!ds.busy));
+    }
+    const det=el('details');if(cfg.pemail&&!cfg.pok)det.open=true;
+    det.append(el('summary','','כבר יש לכם שיתוף יומן? הזנה ידנית'));
+    const mg=el('div','fgrid');
+    mg.append(field('השם שלו/ה',inp('text','pname',{maxlength:'40',autocomplete:'off'})),
+      field('המייל שלו/ה ב-Google',inp('email','pemail',{placeholder:'name@gmail.com',autocomplete:'off',inputmode:'email'},()=>{ds.slots=null;ds.slot=null;drawDate()})));
+    det.append(mg);s1.append(det);
+  }
   main.append(s1);
 
   // 2 · where
@@ -666,20 +777,27 @@ function drawDate(){
   else s2.append(el('div','note','עוד לא נבחר מקום. חפש למטה, או תן לנו להפתיע.'));
   const row=el('div','row');
   const sq=document.createElement('input');sq.type='search';sq.placeholder='חפש מסעדה, בר, בית קפה…';sq.value=ds.q;sq.setAttribute('aria-label','חיפוש מקום לדייט');sq.style.flex='1 1 200px';
-  const sb=el('button','go alt','🎲 תפתיע אותנו');sb.type='button';sb.addEventListener('click',dateSurprise);
-  row.append(sq,sb);s2.append(row);
+  row.append(sq,btn('go alt','🎲 תפתיע אותנו',dateSurprise));s2.append(row);
   const res=el('div','res');s2.append(res);placeResults(res);
   sq.addEventListener('input',()=>{ds.q=sq.value;placeResults(res)});
   main.append(s2);
 
-  // 3 · when are we both free
+  // 3 · when
   const s3=sec(3,'מתי שניכם פנויים');
-  const fb=el('button','go',ds.busy==='find'?'בודק את היומנים…':(ds.slots?'🔄 בדוק שוב':'📅 התחבר ל-Google ומצא ערב פנוי'));fb.type='button';
-  fb.disabled=!CID||!!ds.busy;fb.addEventListener('click',findSlots);
-  s3.append(fb);
-  if(ds.perr)s3.append(el('div','note warn','לא הצלחנו לראות את היומן של '+(cfg.pname||'בן/בת הזוג')+', אז הערבים למטה נבדקו רק לפי היומן שלך. כדי שזה יעבוד, '+(cfg.pname||'הוא/היא')+' צריך/ה לשתף איתך את היומן ב-Google Calendar (לפחות: "לראות רק פנוי/תפוס"). אחרי זה לחץ "בדוק שוב".'));
+  const reset=()=>{ds.slots=null;ds.slot=null;ds.done=null;drawDate()};
+  const det=el('details');
+  det.append(el('summary','','⚙️ ערבים '+cfg.from+'–'+cfg.to+' · '+(+cfg.days||14)+' ימים קדימה · '+hoursLabel(+cfg.hours)));
+  const g=el('div','fgrid');
+  g.append(field('משעה',inp('time','from',{step:'1800'},reset)),field('עד שעה',inp('time','to',{step:'1800'},reset)),field('כמה ימים קדימה',inp('number','days',{min:'1',max:'60'},reset)));
+  const sel=document.createElement('select');
+  for(const v of [1.5,2,2.5,3,4]){const o=el('option','',hoursLabel(v));o.value=String(v);if(+cfg.hours===v)o.selected=true;sel.append(o)}
+  sel.addEventListener('change',()=>{cfg.hours=+sel.value;saveCfg();reset()});
+  g.append(field('אורך הדייט',sel));det.append(g);s3.append(det);
+  s3.append(el('div','row'));
+  s3.lastChild.append(btn('go',ds.busy==='find'?'בודק את היומנים…':(ds.slots?'🔄 בדוק שוב':'📅 מצא ערב ששנינו פנויים'),findSlots,!CID||!!ds.busy));
+  if(ds.perr)s3.append(el('div','note warn','עוד אין לנו גישה ליומן של '+pn()+', אז הערבים למטה נבדקו רק לפי היומן שלך. שלח/י ל'+pn()+' את קישור ההזמנה משלב 1 כדי שיאשר/תאשר, ואז לחץ "בדוק שוב".'));
   if(ds.slots){
-    if(!ds.slots.length)s3.append(el('div','note','לא מצאתי ערב פנוי לשניכם בטווח הזה. נסה להאריך את מספר הימים, לשנות שעות או לקצר את הדייט.'));
+    if(!ds.slots.length)s3.append(el('div','note','לא מצאתי ערב פנוי לשניכם בטווח הזה. נסה להאריך את מספר הימים, לשנות שעות או לקצר את הדייט (⚙️ למעלה).'));
     else{
       const sl=el('div','slots');sl.setAttribute('role','group');sl.setAttribute('aria-label','ערבים פנויים');
       for(const s of ds.slots){
@@ -699,16 +817,20 @@ function drawDate(){
       el('li','','🗓 '+fmtSlot(ds.slot.st)+' עד '+fmtTime(ds.slot.en)),
       el('li','','📍 '+[ds.place.where,'תל אביב'].filter(Boolean).join(', ')),
       el('li','','✉️ הזמנה תישלח ל-'+cfg.pemail.trim()));
-    if(cfg.foodMe.trim()||cfg.foodP.trim())ul.append(el('li','','🥗 כולל הערות אוכל'));
     s4.append(ul);
+    const fd=el('details');if(cfg.foodMe||cfg.foodP)fd.open=true;
+    fd.append(el('summary','','🥗 הערות אוכל ואלרגיות (ייכנסו להזמנה)'));
+    const fg=el('div','fgrid');
+    const ta=(key,ph)=>{const t=document.createElement('textarea');t.value=cfg[key]||'';t.placeholder=ph;t.maxLength=300;t.addEventListener('input',()=>{cfg[key]=t.value;saveCfg()});return t};
+    fg.append(field(cfg.myname||'אני',ta('foodMe','למשל: צמחוני, בלי כוסברה')),field(pn(),ta('foodP','למשל: אלרגיה לאגוזים')));
+    fd.append(fg);s4.append(fd);
     if(ds.done){
-      const ok=el('div','note ok','✅ ההזמנה נשלחה! הדייט סגור כש'+(cfg.pname||'בן/בת הזוג')+' יאשר/תאשר אותה ביומן. ');
+      const ok=el('div','note ok','✅ ההזמנה נשלחה! הדייט סגור כש'+pn()+' יאשר/תאשר אותה ביומן. ');
       if(safe(ds.done.link)){const a=el('a','','פתח ביומן ←');a.href=ds.done.link;a.target='_blank';a.rel='noopener';ok.append(a)}
       s4.append(ok);
     }else{
-      const send=el('button','go',ds.busy==='send'?'שולח…':'שלח הזמנה ל'+(cfg.pname||'בן/בת הזוג')+' 💌');send.type='button';
-      send.disabled=!CID||!!ds.busy||!validEmail(cfg.pemail);send.addEventListener('click',sendInvite);
-      const r=el('div','row');r.append(send);s4.append(r);
+      s4.append(el('div','row'));
+      s4.lastChild.append(btn('go',ds.busy==='send'?'שולח…':'שלח הזמנה ל'+pn()+' 💌',sendInvite,!CID||!!ds.busy||!validEmail(cfg.pemail)));
     }
     main.append(s4);
   }
@@ -779,6 +901,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg&&typeof dlg.close==='function
     data=await r.json();
     if(!data||!data.happening||!data.best)throw new Error('bad');
     if(tab!=='best'&&tab!=='date')tab='happening';
+    readLinks();
     const pk=store.get('tlv-date-place','');
     if(pk)ds.place=dateItems().find(i=>placeKey(i)===pk)||null;
     upd.textContent='עודכן לאחרונה: '+fmtUpd(data.happening.updated||data.updated);

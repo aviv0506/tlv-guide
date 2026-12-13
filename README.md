@@ -9,5 +9,6 @@
 הדירוגים נמשכים בזמן אמת מ-Google Maps (Maps JavaScript API, Places). בדפדפן נשמרים רק מזהי המקומות.
 
 ## 💘 קבע דייט
-לשונית שבודקת ביומני Google של שניכם מתי אתם פנויים בערב, ושולחת הזמנה ליומן.
-כדי להפעיל: להדביק Client ID של Google (OAuth, סוג Web application, עם origin `https://aviv0506.github.io`) ב-`config.js`, ו-Google Calendar API צריך להיות מופעל בפרויקט.
+לשונית לכל זוג: אחד שולח לשני קישור הזמנה, השני מתחבר עם Google ומאשר שיראו רק את הפנוי/תפוס ביומן שלו (שיתוף freeBusyReader, אפשר לבטל בכל רגע), ושולח קישור אישור בחזרה. אחר כך האתר מוצא ערבים ששניכם פנויים ושולח הזמנה ליומן.
+הפעלה: Client ID של Google (OAuth, סוג Web application, origin `https://aviv0506.github.io`) ב-`config.js`, ו-Google Calendar API מופעל בפרויקט.
+הרשאות (מתבקשות רק כשצריך): openid/email/profile, calendar.freebusy, calendar.events, calendar.acls (רק למי שמאשר הזמנה).
