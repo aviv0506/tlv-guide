@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מה קורה בתל אביב</title>
+<meta name="description" content="מדריך עירוני לתל אביב: מה קורה בעיר והמקומות הכי טובים">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Heebo:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ec,#0f1d24);--card:light-dark(#ffffff,#16303a);--ink:light-dark(#13242e,#f3efe6);--mute:light-dark(#56656c,#a9bcc2);--sea:light-dark(#0b8aa6,#7fd6e8);--deep:light-dark(#075e73,#0a3f4d);--hot:#ff4f6d;--sun:#ffb23e;--line:light-dark(#e8dfcd,#244651);--soft:light-dark(#eaf6f8,#0f4250)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:relative;background:linear-gradient(#ffcf8a,#ff9a7a 55%,#ff7d8a);color:#13242e;overflow:hidden}
+:root[data-theme=dark] header{background:linear-gradient(#1b2b52,#53406e 60%,#b65a74)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) header{background:linear-gradient(#1b2b52,#53406e 60%,#b65a74)}}
+.hero-top{position:relative;z-index:2;max-width:1100px;margin:auto;padding:clamp(24px,4vw,44px) max(5vw,16px) 0}
+h1{font:400 clamp(34px,6.5vw,54px)/1.05 "Suez One",Heebo,serif;margin:0;color:#13242e}
+:root[data-theme=dark] h1{color:#fff3e6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) h1{color:#fff3e6}}
+.upd{display:inline-block;margin-top:12px;background:#13242e;color:#fff;border-radius:999px;padding:5px 13px;font-size:14px;font-weight:700}
+.sky{display:block;width:100%;height:clamp(80px,14vw,150px);margin-top:-14px}
+</style>
+<header>
+  <div class="hero-top">
+    <h1>מה קורה בתל אביב</h1>
+    <span class="upd" id="upd">טוען…</span>
+  </div>
+  <svg class="sky" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="300" cy="150" r="70" fill="#ffe08a" opacity=".9"/>
+    <g fill="#c56a74" opacity=".55">
+      <rect x="560" y="40" width="46" height="180"/><rect x="620" y="70" width="40" height="150"/>
+      <path d="M690 30h52v190h-52z"/><path d="M752 60h38v160h-38z"/>
+      <rect x="820" y="95" width="34" height="125"/><rect x="980" y="80" width="44" height="140"/>
+    </g>
+    <g fill="#8a3e5c" opacity=".8">
+      <rect x="430" y="130" width="90" height="90" rx="10"/><rect x="520" y="150" width="70" height="70"/>
+      <rect x="880" y="125" width="80" height="95" rx="12"/><rect x="1040" y="140" width="110" height="80"/>
+      <rect x="40" y="150" width="120" height="70"/><rect x="170" y="165" width="70" height="55"/>
+    </g>
+    <g stroke="#4b2a3a" stroke-width="7" stroke-linecap="round" fill="none">
+      <path d="M360 225q6-60 -6-110"/><path d="M1180 225q-4-50 8-95"/>
+    </g>
+    <g fill="#4b2a3a">
+      <path d="M354 115q-40-6-60 18q30-14 60-10zM354 115q38-14 64 4q-32-6-64 4zM354 115q-14-30 4-50q-2 26 -2 50zM354 115q30-26 56-20q-30 4 -54 22z"/>
+      <path d="M1188 130q-36-8-56 14q28-12 56-8zM1188 130q34-12 58 6q-30-6 -58 2zM1188 130q-10-28 6-46q-4 24 -4 46z"/>
+    </g>
+    <path d="M0 215q100-18 200 0t200 0t200 0t200 0t200 0t200 0v45H0z" fill="#0b8aa6"/>
+    <path d="M0 232q100-14 200 0t200 0t200 0t200 0t200 0t200 0v28H0z" fill="#075e73"/>
+  </svg>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.bar-in{max-width:1100px;margin:auto;padding:8px max(5vw,16px);display:flex;gap:8px;align-items:center}
+.tabs{display:flex;gap:6px;flex:1}
+.tab{min-height:44px;border:0;background:transparent;color:#fff;border-radius:12px;padding:6px 14px;font-weight:800;font-size:17px;cursor:pointer;opacity:.75}
+.tab[aria-selected=true]{background:var(--sun);color:#13242e;opacity:1}
+.icon{flex:none;width:44px;height:44px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer;font-size:19px;display:grid;place-items:center}
+.icon[aria-expanded=true]{background:#fff;color:#13242e;border-color:#fff}
+.searchrow{max-width:1100px;margin:auto;padding:0 max(5vw,16px) 10px}
+#q{width:100%;min-height:44px;border-radius:12px;border:0;padding:8px 14px;font:16px Heebo,sans-serif;background:#fff;color:#13242e}
+@media (max-width:420px){.tab{font-size:15px;padding:6px 10px}}
+</style>
+<nav class="bar" aria-label="ניווט">
+  <div class="bar-in">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="t-happening" aria-controls="main" aria-selected="true">🔥 מה קורה בעיר</button>
+      <button class="tab" role="tab" id="t-best" aria-controls="main" aria-selected="false">⭐ הכי טובים</button>
+    </div>
+    <button class="icon" id="dice" type="button" aria-label="תפתיע אותי" title="תפתיע אותי">🎲</button>
+    <button class="icon" id="sbtn" type="button" aria-label="חיפוש" aria-expanded="false" aria-controls="srow" title="חיפוש">🔍</button>
+  </div>
+  <div class="searchrow" id="srow" hidden><input id="q" type="search" placeholder="מה מחפשים? טכנו, יפו, חינם…" aria-label="חיפוש"></div>
+</nav>
+
+<style>
+main{max-width:1100px;margin:auto;padding:4px max(5vw,16px) 48px}
+h2{font:400 clamp(24px,3.6vw,30px)/1.15 "Suez One",Heebo,serif;margin:26px 0 12px;display:flex;align-items:baseline;gap:10px}
+h2 small{font:500 14px Heebo,sans-serif;color:var(--mute)}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.pick{position:relative;background:linear-gradient(160deg,var(--card),light-dark(#fff4e3,#1d3a44));border:2px solid var(--sun);border-radius:22px;padding:18px 18px 12px;display:flex;flex-direction:column;gap:8px}
+.pick .emo{font-size:30px;line-height:1}
+.pick h3{margin:0;font-size:21px;line-height:1.25;font-weight:800}
+.pick .why{margin:0;font-weight:500}
+.lbl{align-self:flex-start;background:var(--hot);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:26px 0 6px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:2px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;min-height:40px;border:0;background:transparent;border-radius:10px;padding:4px 13px;font-weight:700;cursor:pointer;color:var(--ink);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--deep);color:#fff}
+.seg button:disabled{opacity:.35;cursor:default}
+.seg button span{font-weight:500;font-size:13px;opacity:.75;margin-inline-start:4px}
+select{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:4px 10px;font:500 15px Heebo,sans-serif}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:22px calc(-1*max(5vw,16px)) 0;padding:2px max(5vw,16px) 6px;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;scroll-snap-align:start;min-height:40px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap;color:var(--ink)}
+.chips button span{font-weight:500;font-size:12px;opacity:.7;margin-inline-start:5px}
+.mini.sub button span{font-weight:500;font-size:12px;opacity:.7;margin-inline-start:5px}
+.chips button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+.ctrl{margin-top:12px!important}
+.mini{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 0}
+.mini button{min-height:36px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;cursor:pointer}
+.mini button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.mini.sub{margin:0 0 12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.mini.sub::-webkit-scrollbar{display:none}
+.mini.sub button{flex:none;min-height:34px;font-size:13px;background:transparent}
+.mini.sub button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#13242e}
+.mini.sub.hood{margin-top:-4px}
+.mini.sub.hood button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px 6px;display:flex;flex-direction:column;gap:4px}
+.card h3{margin:0;font-size:17px;line-height:1.3;font-weight:800}
+.card p{margin:0;color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.meta span{background:var(--soft);border-radius:8px;padding:1px 8px;font-size:13px}
+.links{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin-top:auto}.links .src{align-self:center}.gmap{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;text-decoration:none;color:var(--sea);border:1.5px solid currentColor}.gmap:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.src{align-self:flex-start;font-weight:700;font-size:14px;color:var(--sea);text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.src:hover{text-decoration:underline}
+.more{margin-top:10px;min-height:40px;border:1px dashed var(--line);background:transparent;border-radius:12px;padding:4px 16px;font-weight:700;cursor:pointer;color:var(--sea)}
+.empty{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;margin-top:16px}
+dialog{border:0;border-radius:24px;padding:0;max-width:min(92vw,460px);width:100%;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,25,32,.55)}
+.dlg{padding:18px}
+.dlg .pick{border-width:3px}
+.dlg .pick h3{font-size:24px}
+.dlg-btns{display:flex;gap:8px;margin-top:12px}
+.dlg-btns button{flex:1;min-height:44px;border-radius:12px;border:0;font-weight:800;cursor:pointer}
+.b1{background:var(--sun);color:#13242e}.b2{background:var(--card);border:1px solid var(--line)!important}
+footer{background:var(--deep);color:#e8f6f9;text-align:center;padding:20px 16px;font-size:14px}
+/* desktop: wrap every chip row so nothing hides behind a sideways scroll */
+@media (min-width:700px),(pointer:fine){
+  .chips,.mini.sub,.seg{flex-wrap:wrap;overflow-x:visible;scroll-snap-type:none}
+  .chips{margin-inline:0;padding-inline:0}
+}
+.hscroll-drag{cursor:grabbing;user-select:none}
+.rate{display:inline-flex;align-items:baseline;gap:5px;font-size:14px;font-weight:800;color:var(--ink);min-height:20px}
+.rate:empty{display:none}
+.rate small{font-weight:500;font-size:11px;color:var(--mute)}
+.rate .cnt{font-weight:500;color:var(--mute)}
+#attr[hidden]{display:none}
+</style>
+<main id="main" role="tabpanel" aria-live="polite"></main>
+
+<dialog id="dlg" aria-label="בחירה אקראית">
+  <div class="dlg">
+    <div id="dlg-body"></div>
+    <div class="dlg-btns"><button class="b1" id="again" type="button">🎲 עוד אחד</button><button class="b2" id="close" type="button">סגירה</button></div>
+  </div>
+</dialog>
+
+<footer>מה קורה בעיר מתעדכן כל בוקר · הכי טובים מתעדכן פעם בשבוע · כדאי לבדוק פרטים במקור לפני שיוצאים<span id="attr" hidden> · דירוגים מ-Google Maps</span></footer>
+
+<script src="config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const main=$('main'),q=$('q'),upd=$('upd');
+const el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt!=null)n.textContent=txt;return n};
+const safe=u=>typeof u==='string'&&u.startsWith('https://');
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+let data=null,tab=store.get('tlv-tab','happening'),bucket=null,hcat='all',bcat='all',bsub='all',bhood='all';
+const open=new Map();
+
+// dates in Israel time
+const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(new Date());
+const addDays=(s,n)=>{const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const dow=new Date(today+'T12:00:00Z').getUTCDay();
+const wkStart=dow>=4&&dow<=6?today:addDays(today,4-dow), wkEnd=addDays(today,(6-dow+7)%7);
+const weekEnd=addDays(today,7);
+const BUCKETS=[['tonight','הלילה'],['weekend','סופ״ש הקרוב'],['week','השבוע'],['later','בהמשך'],['now','פתוח עכשיו']];
+const span=(a,b)=>(new Date(b+'T12:00:00Z')-new Date(a+'T12:00:00Z'))/864e5;
+
+function eff(it){
+  if(Array.isArray(it.dates)){return it.dates.find(d=>d>=today)||null}
+  if(!it.start)return null;
+  const end=it.end||it.start;
+  if(end<today)return null;
+  return it.start>today?it.start:today;
+}
+function bucketOf(d){
+  if(d===today)return 'tonight';
+  if(d>=wkStart&&d<=wkEnd)return 'weekend';
+  if(d<=weekEnd)return 'week';
+  return 'later';
+}
+function fmtUpd(iso){
+  const d=new Date(iso);if(isNaN(d))return '';
+  return d.toLocaleString('he-IL',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jerusalem'});
+}
+
+function itemsOf(t){
+  const g=data[t];const out=[];
+  for(const c of g.categories)for(const it of c.items){
+    const x={...it,cat:c.id,emoji:c.emoji,catLabel:c.label};
+    if(t==='happening'){x.eff=eff(it);if(!x.eff)continue;x.bucket=(!Array.isArray(it.dates)&&it.start&&it.end&&it.start<=today&&span(it.start,it.end)>=6)?'now':bucketOf(x.eff)}
+    out.push(x);
+  }
+  return out;
+}
+const byScore=(a,b)=>(b.score||0)-(a.score||0)||(a.eff||'').localeCompare(b.eff||'');
+
+// ---- Google Maps ratings (live; only place IDs are cached, as Google's terms allow) ----
+const KEY=(typeof window.GMAPS_KEY==='string'?window.GMAPS_KEY:'').trim();
+const RATE_CATS=new Set(['rest','bars','cafes','date']); // places only, in "הכי טובים"
+const rateable=(it,t)=>!!KEY&&t==='best'&&RATE_CATS.has(it.cat)&&!!it.title;
+const placeKey=it=>it.title+'|'+(it.where||'');
+const ratings=new Map();   // placeId -> {rating,count,uri}  (memory only, this visit)
+const inflight=new Map();  // dedupe in-flight work
+let mapsP=null;
+function loadPlaces(){
+  if(mapsP)return mapsP;
+  mapsP=new Promise((res,rej)=>{
+    window.__tlvMapsReady=()=>res();
+    const s=document.createElement('script');
+    s.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(KEY)+'&v=weekly&language=iw&region=IL&loading=async&callback=__tlvMapsReady';
+    s.async=true;s.onerror=()=>rej(new Error('maps'));document.head.append(s);
+  }).then(()=>google.maps.importLibrary('places'));
+  return mapsP;
+}
+// simple concurrency limiter (max 6 at a time)
+let active=0;const waiting=[];
+function limit(fn){return new Promise((res,rej)=>{const run=()=>{active++;fn().then(res,rej).finally(()=>{active--;const n=waiting.shift();if(n)n()})};active<6?run():waiting.push(run)})}
+async function placeIdFor(it){
+  const k='tlv-pid:'+placeKey(it);
+  const cached=store.get(k,'');
+  if(cached)return cached==='-'?null:cached;
+  const {Place}=await loadPlaces();
+  const {places}=await limit(()=>Place.searchByText({
+    textQuery:it.title+' '+(it.where||'')+' תל אביב',
+    fields:['id'],maxResultCount:1,language:'iw',region:'il',
+    locationBias:{center:{lat:32.0809,lng:34.7806},radius:15000}
+  }));
+  const id=places&&places[0]&&places[0].id||null;
+  store.set(k,id||'-');
+  return id;
+}
+async function ratingFor(it){
+  const pk=placeKey(it);
+  if(inflight.has(pk))return inflight.get(pk);
+  const p=(async()=>{
+    const id=await placeIdFor(it);if(!id)return null;
+    if(ratings.has(id))return ratings.get(id);
+    const {Place}=await loadPlaces();
+    const pl=new Place({id});
+    await limit(()=>pl.fetchFields({fields:['rating','userRatingCount','googleMapsURI']}));
+    const r={rating:pl.rating,count:pl.userRatingCount,uri:pl.googleMapsURI};
+    ratings.set(id,r);return r;
+  })().catch(()=>null);
+  inflight.set(pk,p);
+  return p;
+}
+function paint(box,r){
+  const span=box.querySelector('.rate');
+  if(!span||!r||typeof r.rating!=='number')return;
+  span.textContent='';
+  span.append(el('span','','⭐ '+r.rating.toFixed(1)));
+  if(typeof r.count==='number')span.append(el('span','cnt','· '+r.count.toLocaleString('en-US')+' ביקורות'));
+  span.append(el('small','','Google Maps'));
+  span.title='דירוג ומספר ביקורות מ-Google Maps';
+  const g=box.querySelector('.gmap');
+  if(g&&safe(r.uri))g.href=r.uri;
+}
+const io=('IntersectionObserver' in window)?new IntersectionObserver(entries=>{
+  for(const e of entries){
+    if(!e.isIntersecting)continue;
+    io.unobserve(e.target);
+    const it=e.target.__item;if(!it)continue;
+    ratingFor(it).then(r=>paint(e.target,r));
+  }
+},{rootMargin:'200px'}):null;
+function watchRating(box,it,t){
+  if(!rateable(it,t)||!io)return;
+  box.__item=it;io.observe(box);
+}
+if(KEY){const a=document.getElementById('attr');if(a)a.hidden=false}
+
+function links(it){
+  const w=el('div','links');
+  if(safe(it.url)){const a=el('a','src','למקור ←');a.href=it.url;a.target='_blank';a.rel='noopener noreferrer';w.append(a)}
+  if(it.cat!=='films'&&it.title){const g=el('a','gmap','📍 גוגל מפות');g.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(it.title+' '+(it.where||'')+' תל אביב');g.target='_blank';g.rel='noopener';w.append(g)}
+  return w;
+}
+function card(it,t){
+  const c=el('article','card');
+  c.append(el('h3','',(it.emoji?it.emoji+' ':'')+(it.title||'')));
+  if(rateable(it,t))c.append(el('div','rate'));
+  if(it.desc)c.append(el('p','',it.desc));
+  const chips=[];
+  if(t==='happening'&&it.when)chips.push('🗓 '+it.when);
+  if(it.where)chips.push('📍 '+it.where);
+  if(t==='best'&&(it.sub||it.lvl))chips.push([it.sub,it.lvl].filter(Boolean).join(' · '));
+  if(t==='best'&&it.when&&chips.length<2)chips.push('🗓 '+it.when);
+  if(chips.length<2&&it.price)chips.push(it.price);
+  if(chips.length){const m=el('div','meta');chips.slice(0,2).forEach(s=>m.append(el('span','',s)));c.append(m)}
+  c.append(links(it));
+  watchRating(c,it,t);
+  return c;
+}
+function pick(it,t){
+  const c=el('article','pick');
+  c.append(el('div','emo',it.emoji||'⭐'));
+  if(it.tag)c.append(el('span','lbl',it.tag));
+  c.append(el('h3','',it.title||''));
+  if(rateable(it,t))c.append(el('div','rate'));
+  c.append(el('p','why',it.why||it.desc||''));
+  const m=el('div','meta');
+  if(it.when)m.append(el('span','','🗓 '+it.when));
+  if(it.where)m.append(el('span','','📍 '+it.where));
+  if(m.childNodes.length)c.append(m);
+  c.append(links(it));
+  watchRating(c,it,t);
+  return c;
+}
+function topPicks(items){
+  const s=[...items].sort(byScore),out=[],cats=new Set();
+  for(const it of s){if(out.length===3)break;if(!cats.has(it.cat)){out.push(it);cats.add(it.cat)}}
+  for(const it of s){if(out.length===3)break;if(!out.includes(it))out.push(it)}
+  return out;
+}
+function picksSection(items,t){
+  const p=topPicks(items);if(!p.length)return;
+  main.append(el('h2','','הבחירות שלנו'));
+  const g=el('div','picks');p.forEach(it=>g.append(pick(it,t)));main.append(g);
+}
+function listWithMore(items,key,limit,t){
+  const wrap=el('div');const g=el('div','list');
+  const n=Math.max(limit,open.get(key)||limit);
+  items.slice(0,n).forEach(it=>g.append(card(it,t)));wrap.append(g);
+  const rest=items.length-n;
+  if(rest>0){
+    const step=limit>=8?20:items.length;
+    const b=el('button','more','עוד '+Math.min(step,rest)+(rest>step?' (מתוך '+rest+')':''));b.type='button';
+    b.addEventListener('click',()=>{open.set(key,n+step);draw()});
+    wrap.append(b);
+  }else if(n>limit&&items.length>limit){
+    const b=el('button','more','פחות');b.type='button';
+    b.addEventListener('click',()=>{open.delete(key);draw()});
+    wrap.append(b);
+  }
+  return wrap;
+}
+
+function drawHappening(items){
+  picksSection(items,'happening');
+  const pool=hcat==='all'?items:items.filter(i=>i.cat===hcat);
+  const counts={};BUCKETS.forEach(([k])=>counts[k]=pool.filter(i=>i.bucket===k).length);
+  if(!bucket||!counts[bucket])bucket=(BUCKETS.find(([k])=>counts[k])||BUCKETS[0])[0];
+  const ctrl=el('div','ctrl');
+  const seg=el('div','seg');seg.setAttribute('role','group');seg.setAttribute('aria-label','מתי');
+  for(const [k,lab] of BUCKETS){
+    const b=el('button','',lab);b.type='button';b.append(el('span','',String(counts[k])));
+    b.setAttribute('aria-pressed',String(k===bucket));b.disabled=!counts[k];
+    b.addEventListener('click',()=>{bucket=k;draw()});seg.append(b);
+  }
+  const chips=el('div','chips');chips.setAttribute('role','group');chips.setAttribute('aria-label','סוג');
+  const ccount=id=>id==='all'?items.length:items.filter(i=>i.cat===id).length;
+  for(const c of [{id:'all',label:'הכול',emoji:'✨'}].concat(data.happening.categories)){
+    const n=ccount(c.id);if(!n&&c.id!=='all')continue;
+    const b=el('button','',c.emoji+' '+c.label);b.type='button';b.append(el('span','',String(n)));
+    b.setAttribute('aria-pressed',String(c.id===hcat));
+    b.addEventListener('click',()=>{hcat=c.id;bucket=null;draw()});chips.append(b);
+  }
+  main.append(chips);
+  ctrl.append(seg);main.append(ctrl);
+  const list=pool.filter(i=>i.bucket===bucket).sort((a,b)=>a.eff.localeCompare(b.eff)||byScore(a,b));
+  if(!list.length){main.append(el('div','empty','אין כרגע משהו בזמן הזה. נסו זמן אחר.'));return}
+  main.append(listWithMore(list,'h-'+bucket+'-'+hcat,5,'happening'));
+}
+
+function drawBest(items){
+  picksSection(items,'best');
+  const mini=el('div','mini');mini.setAttribute('role','group');mini.setAttribute('aria-label','קטגוריה');
+  const cats=[{id:'all',label:'הכול',emoji:''}].concat(data.best.categories);
+  for(const c of cats){
+    const b=el('button','',(c.emoji?c.emoji+' ':'')+c.label);b.type='button';b.setAttribute('aria-pressed',String(c.id===bcat));
+    b.addEventListener('click',()=>{bcat=c.id;bsub='all';bhood='all';draw()});mini.append(b);
+  }
+  main.append(mini);
+  for(const c of data.best.categories){
+    if(bcat!=='all'&&c.id!==bcat)continue;
+    let its=items.filter(i=>i.cat===c.id).sort(byScore);if(!its.length)continue;
+    const h=el('h2','',c.emoji+' '+c.label);h.append(el('small','',String(its.length)));main.append(h);
+    if(bcat===c.id){
+      const sc={};its.forEach(i=>{if(i.sub)sc[i.sub]=(sc[i.sub]||0)+1});
+      const subs=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);
+      if(subs.length>1){
+        if(bsub!=='all'&&!subs.includes(bsub))bsub='all';
+        const row=el('div','mini sub');row.setAttribute('role','group');row.setAttribute('aria-label','סוג');
+        for(const s of ['all'].concat(subs)){
+          const b=el('button','',s==='all'?'הכול':s);b.type='button';b.append(el('span','',String(s==='all'?its.length:sc[s])));b.setAttribute('aria-pressed',String(s===bsub));
+          b.addEventListener('click',()=>{bsub=s;draw()});row.append(b);
+        }
+        main.append(row);
+        if(bsub!=='all')its=its.filter(i=>i.sub===bsub);
+      }
+      const hc={};its.forEach(i=>{if(i.hood)hc[i.hood]=(hc[i.hood]||0)+1});
+      const hoods=Object.keys(hc).sort((a,b)=>hc[b]-hc[a]);
+      if(hoods.length>1){
+        if(bhood!=='all'&&!hoods.includes(bhood))bhood='all';
+        const row=el('div','mini sub hood');row.setAttribute('role','group');row.setAttribute('aria-label','שכונה');
+        for(const s of ['all'].concat(hoods)){
+          const b=el('button','',s==='all'?'📍 כל העיר':s);b.type='button';b.append(el('span','',String(s==='all'?its.length:hc[s])));b.setAttribute('aria-pressed',String(s===bhood));
+          b.addEventListener('click',()=>{bhood=s;draw()});row.append(b);
+        }
+        main.append(row);
+        if(bhood!=='all')its=its.filter(i=>i.hood===bhood);
+      }
+    }
+    main.append(listWithMore(its,'b-'+c.id+'-'+(bcat===c.id?bsub+'-'+bhood:'all'),bcat===c.id?8:3,'best'));
+  }
+}
+
+function drawSearch(items,term){
+  const res=items.filter(it=>[it.title,it.desc,it.when,it.where,it.price,it.tag,it.sub,it.hood,it.catLabel].join(' ').toLowerCase().includes(term)).sort(byScore);
+  const h=el('h2','','תוצאות');h.append(el('small','',String(res.length)));main.append(h);
+  if(!res.length){main.append(el('div','empty','לא מצאנו כלום. נסו מילה אחרת.'));return}
+  const g=el('div','list');res.forEach(it=>g.append(card(it,tab)));main.append(g);
+}
+
+function draw(){
+  main.textContent='';
+  for(const t of ['happening','best'])$('t-'+t).setAttribute('aria-selected',String(t===tab));
+  main.setAttribute('aria-labelledby','t-'+tab);
+  const items=itemsOf(tab);
+  const term=q.value.trim().toLowerCase();
+  if(term)return drawSearch(items,term);
+  tab==='happening'?drawHappening(items):drawBest(items);
+}
+
+for(const t of ['happening','best'])$('t-'+t).addEventListener('click',()=>{tab=t;store.set('tlv-tab',t);draw()});
+$('sbtn').addEventListener('click',()=>{const r=$('srow'),on=r.hidden;r.hidden=!on;$('sbtn').setAttribute('aria-expanded',String(on));if(on)q.focus();else{q.value='';draw()}});
+q.addEventListener('input',draw);
+
+// fallback for any row that still scrolls sideways: wheel and click-drag
+const ROWS='.chips,.mini.sub,.seg';
+const overflows=r=>r.scrollWidth>r.clientWidth+1;
+main.addEventListener('wheel',e=>{
+  const r=e.target.closest(ROWS);if(!r||!overflows(r))return;
+  if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+  e.preventDefault();r.scrollLeft-=e.deltaY; // RTL: scroll toward the row's end
+},{passive:false});
+let drag=null;
+main.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='mouse')return;
+  const r=e.target.closest(ROWS);if(!r||!overflows(r))return;
+  drag={r,x:e.clientX,left:r.scrollLeft,moved:false};
+});
+window.addEventListener('pointermove',e=>{
+  if(!drag)return;const dx=e.clientX-drag.x;
+  if(Math.abs(dx)>4){drag.moved=true;drag.r.classList.add('hscroll-drag')}
+  if(drag.moved)drag.r.scrollLeft=drag.left-dx;
+});
+window.addEventListener('pointerup',()=>{
+  if(!drag)return;const d=drag;drag=null;d.r.classList.remove('hscroll-drag');
+  if(d.moved){const stop=ev=>{ev.stopPropagation();ev.preventDefault()};d.r.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>d.r.removeEventListener('click',stop,{capture:true}),0)}
+});
+
+const dlg=$('dlg');
+function surprise(){
+  if(!data)return;
+  const items=itemsOf(tab);const good=items.filter(i=>(i.score||0)>=7);const pool=good.length?good:items;
+  if(!pool.length)return;
+  const it=pool[Math.floor(Math.random()*pool.length)];
+  const b=$('dlg-body');b.textContent='';b.append(pick(it,tab));
+  if(typeof dlg.showModal==='function'){if(!dlg.open)dlg.showModal()}else dlg.setAttribute('open','');
+}
+$('dice').addEventListener('click',surprise);
+$('again').addEventListener('click',surprise);
+$('close').addEventListener('click',()=>{typeof dlg.close==='function'?dlg.close():dlg.removeAttribute('open')});
+dlg.addEventListener('click',e=>{if(e.target===dlg&&typeof dlg.close==='function')dlg.close()});
+
+(async()=>{
+  try{
+    const r=await fetch('data.json',{cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);
+    data=await r.json();
+    if(!data||!data.happening||!data.best)throw new Error('bad');
+    if(tab!=='best')tab='happening';
+    upd.textContent='עודכן לאחרונה: '+fmtUpd(data.happening.updated||data.updated);
+    draw();
+  }catch(e){
+    upd.textContent='לא הצלחנו לטעון';
+    main.textContent='';
+    main.append(el('div','empty','אופס, לא הצלחנו לטעון את ההמלצות. נסו לרענן בעוד רגע.'));
+  }
+})();
+}
+</script>
+</body>
+</html>
